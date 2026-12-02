@@ -6,18 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="Estado, cronograma, ideas y fuentes sobre el Paseo Wheelwright de Valparaíso, cerrado formalmente desde julio de 2026 tras el temporal, aunque uno de sus accesos sigue abierto y sin señalización.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Cuidemos el Paseo Wheelwright">
     <meta property="og:description" content="Estado, cronograma, ideas y fuentes sobre el Paseo Wheelwright de Valparaíso.">
     <meta property="og:url" content="{{ route('paseo.index') }}">
     <meta property="og:site_name" content="Cuidemos el Paseo Wheelwright">
-    <meta property="og:image" content="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <meta property="og:image" content="{{ asset('logo-cuidemoselpaseo.png') }}">
     <meta name="twitter:card" content="summary">
 
 @include('_partials.base-head')
 <style>
+/* Paleta del logo (Movimiento Cuidemos el Paseo): azul #0265CB, blanco y casi negro #14090D.
+   Reemplaza en esta página los colores de _partials/base-head. El azul es la marca (botones, enlaces, ciclovía);
+   el negro es el asfalto del logo (camino con línea blanca discontinua) y el segundo color de categorías.
+   --yellow conserva su nombre porque lo usan los parciales (foco, botón flotante, pestaña activa). */
+:root {
+  --sky-1: #C2DBF3;
+  --sky-2: #DDEBF8;
+  --sky-3: #EAF2FB;
+  --sky-4: #F4F8FD;
+  --ink: #14090D;
+  --ink-2: #3B485F;
+  --card: rgba(255, 255, 255, .86);
+  --card-solid: #FFFFFF;
+  --line: rgba(20, 9, 13, .15);
+  --blue: #0265CB;
+  --asfalto: #14090D;
+  --yellow: #0265CB;
+  --on-yellow: #FFFFFF;
+  --lane: #14090D;
+  --lane-dash: #FFFFFF;
+  --btn-bg: #0265CB;
+  --btn-fg: #FFFFFF;
+  --water: #67A3E0;
+  --land: #D7D4D6;
+  --arrow-wave: #14090D;
+  --sombra: 20, 9, 13;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky-1: #121220;
+    --sky-2: #111A2F;
+    --sky-3: #0F2342;
+    --sky-4: #0D2C55;
+    --ink: #F2F7FC;
+    --ink-2: #B3D1EF;
+    --card: rgba(17, 23, 42, .78);
+    --card-solid: #11172A;
+    --line: rgba(242, 247, 252, .16);
+    --blue: #74AAE2;
+    --asfalto: #F2F7FC;
+    --yellow: #74AAE2;
+    --on-yellow: #14090D;
+    --lane: #0265CB;
+    --lane-dash: #F2F7FC;
+    --btn-bg: #0265CB;
+    --btn-fg: #FFFFFF;
+    --water: #3F86D3;
+    --land: #2E2A36;
+    --sombra: 0, 0, 0;
+  }
+}
+:root[data-theme="dark"] {
+  --sky-1: #121220;
+  --sky-2: #111A2F;
+  --sky-3: #0F2342;
+  --sky-4: #0D2C55;
+  --ink: #F2F7FC;
+  --ink-2: #B3D1EF;
+  --card: rgba(17, 23, 42, .78);
+  --card-solid: #11172A;
+  --line: rgba(242, 247, 252, .16);
+  --blue: #74AAE2;
+  --asfalto: #F2F7FC;
+  --yellow: #74AAE2;
+  --on-yellow: #14090D;
+  --lane: #0265CB;
+  --lane-dash: #F2F7FC;
+  --btn-bg: #0265CB;
+  --btn-fg: #FFFFFF;
+  --water: #3F86D3;
+  --land: #2E2A36;
+  --sombra: 0, 0, 0;
+}
+/* Divisor: el camino del logo, asfalto con línea blanca discontinua */
+.lane {
+  height: 14px; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--lane-dash) 0 28px, transparent 28px 48px) center / 100% 3px no-repeat, var(--lane);
+}
 /* Hero */
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
@@ -27,7 +106,7 @@
   margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
   padding-inline: max(16px, env(safe-area-inset-left, 0px));
   padding-block: clamp(36px, 7vw, 84px) clamp(52px, 7vw, 76px);
-  background: #0A2540; color: #fff;
+  background: #14090D; color: #fff;
 }
 .hero .wrap { position: relative; z-index: 2; }
 .hero h1, .hero .lead { color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
@@ -51,7 +130,7 @@
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(0deg, rgba(4, 20, 38, .88) 0%, rgba(4, 20, 38, .45) 55%, rgba(4, 20, 38, .2) 100%);
+  background: linear-gradient(0deg, rgba(20, 9, 13, .86) 0%, rgba(20, 9, 13, .42) 55%, rgba(2, 101, 203, .18) 100%);
 }
 /* Puntos para elegir foto */
 .dots {
@@ -67,16 +146,16 @@
   background: rgba(255, 255, 255, .55); transition: width .3s ease, background-color .3s ease;
 }
 .dots button:hover::before { background: rgba(255, 255, 255, .9); }
-.dots button[aria-current="true"]::before { width: 22px; background: var(--yellow); }
+.dots button[aria-current="true"]::before { width: 22px; background: #fff; }
 /* Flechas tenues de avance y retroceso */
 .hero { touch-action: pan-y; }
 .arrow {
   position: absolute; z-index: 3; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center; color: #fff;
-  background: rgba(4, 20, 38, .22); opacity: .5; transition: opacity .2s ease, background-color .2s ease;
+  background: rgba(20, 9, 13, .22); opacity: .5; transition: opacity .2s ease, background-color .2s ease;
 }
-.arrow:hover, .arrow:focus-visible { opacity: .95; background: rgba(4, 20, 38, .5); }
+.arrow:hover, .arrow:focus-visible { opacity: .95; background: rgba(2, 101, 203, .7); }
 .arrow.prev { left: max(8px, env(safe-area-inset-left, 0px)); }
 .arrow.next { right: max(8px, env(safe-area-inset-right, 0px)); }
 .arrow svg { width: 22px; height: 22px; }
@@ -141,7 +220,7 @@ section h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; font-str
   position: relative; overflow: hidden; counter-increment: prop;
   background: var(--card-solid); border: 1px solid var(--line); border-radius: 16px;
   padding: clamp(18px, 3vw, 24px) clamp(18px, 3vw, 26px) clamp(18px, 3vw, 22px) clamp(22px, 3.4vw, 30px);
-  box-shadow: 0 10px 28px -18px rgba(10, 37, 64, .45);
+  box-shadow: 0 10px 28px -18px rgba(var(--sombra), .45);
 }
 .prop::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--c); }
 .prop::after {
@@ -225,7 +304,7 @@ section h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; font-str
 .yr-evs { list-style: none; margin: 0; padding: 0; position: relative; }
 .ev { position: relative; padding-left: 42px; padding-bottom: 16px; --t: var(--blue); }
 .ev:last-child { padding-bottom: 0; }
-.ev[data-t="mar"] { --t: var(--rust); }
+.ev[data-t="mar"] { --t: var(--asfalto); }
 .ev[data-t="ciu"] { --t: var(--ink-2); }
 .ev::before {
   content: ""; position: absolute; left: 0; top: 20px; width: 20px; height: 20px; border-radius: 50%;
@@ -283,7 +362,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
   font-family: var(--f-mono); font-weight: 500; font-size: .92rem; text-align: center; padding: 4px 0;
   border-radius: 8px; background: var(--btn-bg); color: var(--btn-fg);
 }
-.m.hi { background: var(--rust); color: #fff; }
+.m.hi { background: var(--asfalto); color: var(--card-solid); }
 .site-list { list-style: none; margin: 0; padding: 0; }
 .site-list li + li { border-top: 1px solid var(--line); }
 .site-list a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px; text-decoration: none; font-weight: 600; color: var(--ink); }
@@ -379,7 +458,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
               <dt class="yes">Propuesta</dt><dd>Un responsable, recursos asegurados y metas que se puedan revisar.</dd>
             </dl>
           </li>
-          <li class="prop" style="--c: var(--teal)">
+          <li class="prop" style="--c: var(--asfalto)">
             <div class="prop-top">
               <span class="prop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M5 21v-5M12 21v-5M19 21v-5"/></svg></span>
               <h3>Obras que conviven con el mar</h3>
@@ -406,7 +485,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <p>Tramo intervenido en noviembre de 2025, entre los metros en mal estado. Quedan 720 m sin atender.</p>
           <p class="src">Fuente: El Pionero de Valparaíso, especial de enero de 2026 (<a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">ver revista</a>)</p>
         </div>
-        <div class="meter" style="--c: var(--rust)">
+        <div class="meter" style="--c: var(--asfalto)">
           <div class="m-num">48 <small>de 96 luminarias</small></div>
           <div class="bar" role="img" aria-label="50 por ciento"><span style="width: 50%"></span></div>
           <p>Estaban apagadas en noviembre de 2025. En diciembre, 44 seguían sin funcionar.</p>
@@ -452,7 +531,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
         </ul>
         <a class="btn" href="{{ route('paseo.documentos') }}">Ver los documentos →</a>
       </div>
-      <div class="card puerta" style="--c: var(--teal)">
+      <div class="card puerta" style="--c: var(--asfalto)">
         <h3>Un solo borde, un solo responsable</h3>
         <p>Ocho razones, con citas de esos documentos, para que la institución del Parque Barón se haga cargo también del Paseo.</p>
         <ul>

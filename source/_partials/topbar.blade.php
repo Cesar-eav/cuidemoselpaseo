@@ -78,7 +78,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <a class="brand" href="{{ $actual === 'index' ? '#top' : route('paseo.index') }}"><img src="{{ asset('logo_cuidemoselpaseo.jpeg') }}" alt="Movimiento Cuidemos el Paseo Wheelwright" width="44" height="44"><span class="full">Cuidemos el Paseo</span></a>
+    <a class="brand" href="{{ $actual === 'index' ? '#top' : route('paseo.index') }}"><img src="{{ asset('logo-cuidemoselpaseo-192.png') }}" alt="Movimiento Cuidemos el Paseo Wheelwright" width="44" height="44"><span class="full">Cuidemos el Paseo</span></a>
 
     <nav class="sitenav" aria-label="Páginas del Paseo">
 @foreach ($paginas as $clave => [$texto, $url])

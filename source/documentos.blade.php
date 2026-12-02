@@ -51,7 +51,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>Lo que dicen los documentos · Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="El convenio del Parque Barón, las actas de su Comité de Gestión, el informe de SENAPRED sobre las marejadas y los planos del Paseo Wheelwright, explicados en lenguaje simple y con un glosario.">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Lo que dicen los documentos · Cuidemos el Paseo Wheelwright">

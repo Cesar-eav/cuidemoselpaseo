@@ -62,7 +62,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>¿De quién es el borde? · Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="Mapa interactivo del borde costero entre el Muelle Barón y Caleta Portales: quién es dueño de cada tramo, quién decide su uso y quién lo cuida, con la fuente oficial de cada dato.">
     <meta property="og:type" content="article">
     <meta property="og:title" content="¿De quién es el borde? · Cuidemos el Paseo Wheelwright">

@@ -14,7 +14,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>Un solo borde, un solo responsable · Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="Por qué la institución que administre el Parque Barón debería hacerse cargo también del Paseo Wheelwright, y cómo se puede hacer con las reglas que ya existen. Explicado paso a paso, con citas de los documentos oficiales.">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Un solo borde, un solo responsable · Cuidemos el Paseo Wheelwright">

@@ -49,7 +49,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>Galería · Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="{{ ucfirst($cuenta($todas)) }} del Paseo Wheelwright de Valparaíso entre marzo de 2023 y noviembre de 2026, ordenadas por etapas: antes, durante y después de la intervención de noviembre de 2025, y con el paseo cerrado.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="El paseo, foto a foto · Cuidemos el Paseo Wheelwright">

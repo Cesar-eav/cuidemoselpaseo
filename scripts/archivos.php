@@ -44,7 +44,8 @@ function archivosEnlazados(): array
         $archivos[] = "archivos/banner/fondo-$i.webp";
         $archivos[] = "archivos/banner/fondo-$i-movil.webp";
     }
-    $archivos[] = 'logo_cuidemoselpaseo.jpeg';
+    $archivos[] = 'logo-cuidemoselpaseo.png';
+    $archivos[] = 'logo-cuidemoselpaseo-192.png';
 
     return array_values(array_unique($archivos));
 }

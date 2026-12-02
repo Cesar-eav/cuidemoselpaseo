@@ -11,7 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
     <title>Manifiesto · Cuidemos el Paseo Wheelwright</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('logo_cuidemoselpaseo.jpeg') }}">
+    <link rel="icon" type="image/png" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('logo-cuidemoselpaseo-192.png') }}">
     <meta name="description" content="Qué es para nosotros el Paseo Wheelwright de Valparaíso y hacia dónde deben apuntar las soluciones: un paseo abierto, que conviva con el mar, con mantención constante, un solo responsable y cuentas claras.">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Manifiesto · Cuidemos el Paseo Wheelwright">
