@@ -1,0 +1,23 @@
+{
+    "name": "cuidemoselpaseo/sitio",
+    "description": "Cuidemos el Paseo Wheelwright: sitio estático (Jigsaw) publicado en Netlify",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "tightenco/jigsaw": "^1.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Paseo\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    },
+    "minimum-stability": "stable"
+}

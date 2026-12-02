@@ -1,0 +1,40 @@
+# Sitio estático compilado con Jigsaw (PHP) + la función del formulario de contacto.
+# Variables que hay que cargar en Netlify (Site configuration → Environment variables):
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   → aviso al grupo cuando alguien llena «Únete / Pide información»
+# Netlify define URL con el dominio principal del sitio; config.production.php la usa para og:url y og:image.
+
+[build]
+  command = "composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && vendor/bin/jigsaw build production && php scripts/verificar.php build_production"
+  publish = "build_production"
+  functions = "netlify/functions"
+
+[build.environment]
+  PHP_VERSION = "8.3"
+  NODE_VERSION = "20"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Páginas: siempre se revalidan, así un cambio publicado se ve de inmediato
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Fotos, videos y PDF: no cambian de contenido sin cambiar de nombre
+[[headers]]
+  for = "/archivos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Direcciones antiguas dentro del mismo sitio (por si alguien escribe la ruta de El Pionero sobre el dominio nuevo)
+[[redirects]]
+  from = "/cuidemoselpaseo"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/cuidemoselpaseo/*"
+  to = "/:splat"
+  status = 301

@@ -1,0 +1,14 @@
+{
+  "name": "cuidemoselpaseo",
+  "private": true,
+  "type": "module",
+  "description": "Función de contacto (Netlify) del sitio Cuidemos el Paseo Wheelwright",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "build": "vendor/bin/jigsaw build && php scripts/verificar.php build_local",
+    "serve": "vendor/bin/jigsaw serve"
+  }
+}
