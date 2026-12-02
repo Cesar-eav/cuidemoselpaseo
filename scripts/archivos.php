@@ -46,6 +46,7 @@ function archivosEnlazados(): array
     }
     $archivos[] = 'logo-cuidemoselpaseo.png';
     $archivos[] = 'logo-cuidemoselpaseo-192.png';
+    $archivos[] = 'og-cuidemoselpaseo.jpg';
 
     return array_values(array_unique($archivos));
 }

@@ -14,8 +14,13 @@
     <meta property="og:description" content="Estado, cronograma, ideas y fuentes sobre el Paseo Wheelwright de Valparaíso.">
     <meta property="og:url" content="{{ route('paseo.index') }}">
     <meta property="og:site_name" content="Cuidemos el Paseo Wheelwright">
-    <meta property="og:image" content="{{ asset('logo-cuidemoselpaseo.png') }}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ asset('og-cuidemoselpaseo.jpg') }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo del Movimiento Cuidemos el Paseo Wheelwright junto a una foto de personas caminando por el paseo, frente al mar de Valparaíso.">
+    <meta property="og:locale" content="es_CL">
+    <meta name="twitter:card" content="summary_large_image">
 
 @include('_partials.base-head')
 <style>
