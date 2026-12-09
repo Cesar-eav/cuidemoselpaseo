@@ -16,5 +16,7 @@ php scripts/copiar-archivos.php <carpeta> [--simular]              # traer PDF/f
 - Las vistas usan `route('paseo.*')`, `route('revista.show', slug)` y `asset()` de `src/helpers.php` (imitan Laravel a propósito): no reemplazarlos por URLs a mano.
 - Rutas: páginas en `/`, `/manifiesto`, `/documentos`, `/propuesta`, `/mapa`, `/galeria`; archivos en `/archivos/{documentos,galeria,banner}/`. Si se agrega una página, sumarla al `match` de `route()` y a `$paginas` en `scripts/verificar.php`.
 - Glosario: marcas `[[id]]` / `[[id|texto]]` en `datos/*.php` y `<x-paseo.termino id="...">` en vistas; en build local un id inexistente lanza excepción.
+- Buscador: la ventana está en `source/_partials/buscador.blade.php` (incluida por `topbar`) y descarga `/buscar.json` (`source/buscar.blade.json` → `src/Buscador.php`). Cada entrada enlaza a un ancla (`#doc-`, `#g-`, `#ev-`, `#zona-`, `#p-`, `#r-`, `#foto-`) que `verificar.php` revisa. Un tipo de contenido nuevo se suma en `Buscador::indice()`.
+- El cronograma de la portada sale de `datos/cronograma.php` (`src/Cronograma.php`), no se escribe en Blade.
 - `config.production.php` toma la dirección de `URL` / `DEPLOY_PRIME_URL` (Netlify). Clarity solo en producción.
 - La función `netlify/functions/contacto.mjs` debe responder como Laravel (`200 {ok}`, `422 {errors:{campo:[msg]}}`, `502 {message}`): el JS de `source/_partials/contacto-flotante.blade.php` depende de eso.

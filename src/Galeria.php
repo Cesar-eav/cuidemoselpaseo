@@ -27,6 +27,7 @@ class Galeria
                 [$w, $h] = @getimagesize(Sitio::publico($web . $nombre . '-800.webp')) ?: [800, 600];
 
                 return $foto + [
+                    'nombre' => $nombre, // ancla #foto-{nombre} en /galeria (la usa el buscador)
                     'fecha' => Carbon::createFromFormat('YmdHis', $m[1] . $m[2])->locale('es'),
                     'src' => asset($web . $nombre . '-800.webp'),
                     'src2' => asset($web . $nombre . '-1800.webp'),

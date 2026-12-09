@@ -127,6 +127,18 @@ class Glosario
         return new HtmlString($html);
     }
 
+    /** Texto sin marcas, para el buscador: [[id|texto]] → texto, [[id]] → el término, **texto** → texto. */
+    public static function plano(?string $texto): string
+    {
+        $texto = preg_replace('/\*\*(.+?)\*\*/u', '$1', $texto ?? '');
+
+        return preg_replace_callback(
+            self::MARCA,
+            fn ($m) => $m[2] ?? self::porId($m[1])['termino'] ?? $m[1],
+            $texto
+        );
+    }
+
     /** Ids marcados con [[...]] en un texto. */
     public static function marcas(string $texto): array
     {

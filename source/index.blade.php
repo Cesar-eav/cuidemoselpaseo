@@ -564,214 +564,27 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
     </div>
 
     <ol class="timeline">
+@foreach (\Paseo\Cronograma::porAnio() as $anio => $eventos)
       <li class="yr">
-        <h3 class="yr-h"><span>2004</span></h3>
+        <h3 class="yr-h"><span>{{ $anio }}</span></h3>
         <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>Ago 2004</time><span class="tag">Paseo y obras</span></header>
-            <h4>La Empresa Portuaria pide el paseo en comodato</h4>
-            <p>El directorio de la Empresa Portuaria Valparaíso acuerda pedir en comodato, por 90 años, el sector del Paseo Wheelwright. En diciembre de 2026 la Empresa nos respondió que no existe ningún comodato sobre el paseo y que está fuera del recinto portuario.</p>
-            <p class="src">Fuentes: <a href="https://www.mundomaritimo.cl/noticias/editor/1982" target="_blank" rel="noopener noreferrer">MundoMarítimo, desde El Mercurio de Valparaíso, 13 ago 2004</a> · <a href="{{ route('paseo.documentos') }}#doc-gg-083">carta GG/083 de la EPV, 1 dic 2026</a></p>
+@foreach ($eventos as $ev)
+          <li class="ev" id="ev-{{ $ev['id'] }}" data-t="{{ $ev['tipo'] }}"><article class="card ev-card">
+            <header><time>{{ $ev['cuando'] }}</time><span class="tag">{{ \Paseo\Cronograma::TIPOS[$ev['tipo']] }}</span></header>
+            <h4>{{ $ev['titulo'] }}</h4>
+            <p>{{ $ev['texto'] }}</p>
+            <p class="src">{{ \Paseo\Cronograma::fuentesHtml($ev) }}</p>
           </article></li>
+@unless ($loop->last)
+
+@endunless
+@endforeach
         </ol>
       </li>
+@unless ($loop->last)
 
-      <li class="yr">
-        <h3 class="yr-h"><span>2005–2006</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>2005–2006</time><span class="tag">Paseo y obras</span></header>
-            <h4>Se construye el paseo</h4>
-            <p>El paseo, de 1.722 metros, se construye en tres etapas durante 2005 y 2006.</p>
-            <p class="src">Fuentes: <a href="https://www.maritimoportuario.cl/mp/invierten-588-millones-para-recuperar-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Marítimo Portuario, 16 ene 2017</a> · <a href="https://www.latercera.com/noticia/inauguran-paseo-peatonal-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">La Tercera, 13 may 2008</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2007</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>Ene 2007</time><span class="tag">Paseo y obras</span></header>
-            <h4>Se licita la habilitación del paseo entre Caleta Portales y el Muelle Barón</h4>
-            <p>La Dirección de Obras Portuarias licita una pasarela sobre la línea del tren para unir la avenida España con el paseo, junto con obras para mejorar el paseo costero. Mercado Público la muestra como cerrada, sin publicar a quién se adjudicó.</p>
-            <p class="src">Fuente: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-34-LP06" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-34-LP06</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2008</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>13 may 2008</time><span class="tag">Paseo y obras</span></header>
-            <h4>Se inaugura el Paseo Wheelwright</h4>
-            <p>El ministro de Obras Públicas, Sergio Bitar, y el alcalde Aldo Cornejo entregan oficialmente el paseo, con una inversión total de $2.516 millones.</p>
-            <p class="src">Fuentes: <a href="https://www.latercera.com/noticia/inauguran-paseo-peatonal-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">La Tercera, 13 may 2008</a> · <a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">El Pionero de Valparaíso, especial de enero de 2026</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2015</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>Ago 2015</time><span class="tag">Marejadas y daños</span></header>
-            <h4>El temporal destruye parte del paseo</h4>
-            <p>El temporal que golpeó el litoral central daña infraestructura y defensas costeras del Wheelwright.</p>
-            <p class="src">Fuente: <a href="https://www.maritimoportuario.cl/mp/invierten-588-millones-para-recuperar-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Marítimo Portuario, ene 2017</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2016</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>15 mar 2016</time><span class="tag">Paseo y obras</span></header>
-            <h4>El MOP anuncia obras de emergencia</h4>
-            <p>Inversión de $1.150 millones en tres obras del borde costero regional. Para el Wheelwright se destinan $600 millones, con un plazo de 240 días.</p>
-            <p class="src">Fuente: <a href="https://www.mediabanco.com/ministro-undurraga-anuncia-inversion-1-150-millones-pesos-reparar-danos-ocasionados-marejadas-borde-costero-la-region-valparaiso/" target="_blank" rel="noopener noreferrer">Comunicado del MOP vía Mediabanco</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2017</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>Ene – feb 2017</time><span class="tag">Paseo y obras</span></header>
-            <h4>Se adjudica la reparación por $588 millones</h4>
-            <p>La obra se adjudica a Francisco Huenchuñir Díaz por $588.004.902, con un plazo de 150 días, cerca de cinco meses. Incluye reparar el pavimento y los decks de madera, y reconstruir muros de enrocado y hormigón para proteger el sector de socavones. Con dos modificaciones, terminó costando $747,5 millones.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-conservacion-2016">contrato y presupuesto final, entregados por la DOP</a> · <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-LR16" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-LR16</a> · <a href="https://www.maritimoportuario.cl/mp/invierten-588-millones-para-recuperar-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a> · <a href="https://www.radiofestival.cl/inicio-de-obras-de-conservacion-de-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
-          </article></li>
-
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>11 oct 2017</time><span class="tag">Paseo y obras</span></header>
-            <h4>Termina la primera etapa y se adjudica una segunda por $338 millones</h4>
-            <p>La segunda etapa se adjudica a INCOSS Ingenieros Constructores por $337.645.269, bajo el presupuesto de $438 millones. Incluye escaños de hormigón, pintura de barandas y sombreaderos de madera. Según la DOP, la segunda etapa costó al final $398,6 millones. Con las modificaciones, las dos etapas sumaron $1.146 millones, lo que calza con los «más de $1.100 millones» que anunció el MOP.</p>
-            <p class="src">Fuentes: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-9-O117" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-9-O117</a> · <a href="https://www.maritimoportuario.cl/mp/concluye-primera-etapa-de-reparacion-en-paseo-wheelwright-debido-a-marejadas/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2023</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>Mar 2023</time><span class="tag">Paseo y obras</span></header>
-            <h4>Obras de conservación del MOP</h4>
-            <p>El MOP inicia trabajos de conservación entre Caleta Portales y la zona de sombreaderos: pavimentos, iluminación, mobiliario y una rampa de acceso universal a la playa. La licitación 1267-22-O122 tenía un presupuesto oficial de $407,7 millones, pero se adjudicó a Infraestructura Caminera SpA por $558,5 millones, un 37 % más. Con modificaciones y reajuste se pagaron $778 millones. La obra terminó en noviembre de 2023 y se recibió con 12 observaciones, que se terminaron de subsanar un año después.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-conservacion-2023">contrato y liquidación, entregados por la DOP</a> · <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-O122" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-O122</a> · <a href="https://radiosomos.cl/region/valparaiso-ministerio-de-obras-publicas-inicio-mejoras-en-el-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Somos</a> · <a href="https://www.radiofestival.cl/mop-comenzo-obras-de-mantencion-en-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2024</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>Dic 2024 – ene 2025</time><span class="tag">Marejadas y daños</span></header>
-            <h4>Marejadas anormales dañan el paseo</h4>
-            <p>El Centro Meteorológico Marítimo de Valparaíso, de la Armada, emite un aviso de marejadas anormales de Arica al golfo de Arauco entre el 27 y el 31 de diciembre, con mayor intensidad del 28 al 30, y un segundo aviso para el 1 y 2 de enero. El ingeniero Mauricio Molina lo describe como la marejada más fuerte en 50 años desde el Pacífico Norte.</p>
-            <p class="src">Fuentes: <a href="https://www.radioagricultura.cl/noticias/nacional/armada-emite-aviso-de-marejadas-anormales_20241226/" target="_blank" rel="noopener noreferrer">Radio Agricultura, 26 dic 2024</a> · <a href="https://www.t13.cl/noticia/el-tiempo/nacional/armada-emite-nuevo-aviso-marejadas-para-gran-parte-costa-chile-30-12-2024" target="_blank" rel="noopener noreferrer">T13, 30 dic 2024</a> · <a href="https://www.mercuriovalpo.cl/impresa/2025/01/05/full/cuerpo-principal/8" target="_blank" rel="noopener noreferrer">El Mercurio de Valparaíso, 5 ene 2025</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2025</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>5 ene 2025</time><span class="tag">Paseo y obras</span></header>
-            <h4>El MOP dice que el paseo está bajo tuición municipal</h4>
-            <p>La Dirección de Obras Portuarias señala que el paseo está bajo tuición municipal y anuncia trabajos de conservación mayor para mediados de 2025. Las obras no fueron ejecutadas. En diciembre de 2026, la propia DOP nos respondió que no existe un acta ni un convenio con que le haya entregado la mantención del paseo al Municipio.</p>
-            <p class="src">Fuentes: <a href="https://www.mercuriovalpo.cl/impresa/2025/01/05/full/cuerpo-principal/8" target="_blank" rel="noopener noreferrer">El Mercurio de Valparaíso</a> · <a href="https://cpichile.org/mop-evalua-proyectos-para-afrontar-danos-en-borde-costero/" target="_blank" rel="noopener noreferrer">CPI Chile (republicación)</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
-          </article></li>
-
-          <li class="ev" data-t="ciu"><article class="card ev-card">
-            <header><time>Oct – nov 2025</time><span class="tag">Ciudadanía</span></header>
-            <h4>Se documenta el abandono y el municipio interviene 580 m</h4>
-            <p>El municipio, junto a voluntarios, interviene 580 m del paseo. Quedan sin atender 720 m de los 1.300 m en mal estado.</p>
-            <p class="src">Fuente: <a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">El Pionero de Valparaíso, especial de enero de 2026</a> · <a href="{{ route('paseo.galeria') }}#registro">Ver las fotos →</a></p>
-          </article></li>
-
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>19 dic 2025</time><span class="tag">Paseo y obras</span></header>
-            <h4>Obras Portuarias postula la conservación mayor</h4>
-            <p>La DOP ingresa al Banco Integrado de Proyectos la «Conservación borde costero Wheelwright», que queda admisible por unos $2.300 millones, sin enrocado. Es la conservación que anunció para 2025, y se financiaría con el presupuesto de 2027.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">ficha IDI 40068325-0</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
-          </article></li>
-        </ol>
-      </li>
-
-      <li class="yr">
-        <h3 class="yr-h"><span>2026</span></h3>
-        <ol class="yr-evs">
-          <li class="ev" data-t="ciu"><article class="card ev-card">
-            <header><time>Ene 2026</time><span class="tag">Ciudadanía</span></header>
-            <h4>Especial del paseo y entrevista a Mauricio Molina</h4>
-            <p>El Pionero de Valparaíso publica un diagnóstico del paseo. Molina, ingeniero civil oceánico y creador del Sistema de Alerta de Marejadas, propone infraestructura dañable, presupuesto anual de mantención y un fondo de reparación inmediata.</p>
-            <p class="src">Fuente: <a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">El Pionero de Valparaíso</a></p>
-          </article></li>
-
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>17 jul 2026</time><span class="tag">Marejadas y daños</span></header>
-            <h4>Obras Portuarias califica el daño como «Muy Grave»</h4>
-            <p>En el informe del MOP del 24 de julio, la Dirección de Obras Portuarias registra que las marejadas «generaron socavones y pérdida de sustentación del paseo peatonal, comprometiendo la seguridad de usuarios». Su informe de daños, del mismo 17 de julio, anota daños en rellenos, parrillas de acero, pavimento y madera, y estima el arreglo en unos $55 millones.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-oficio-236">Oficio N° 236 de SENAPRED, pág. 186</a> · <a href="{{ route('paseo.documentos') }}#doc-informe-danos-2026">informe de daños de la DOP</a></p>
-          </article></li>
-
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>Jul 2026</time><span class="tag">Marejadas y daños</span></header>
-            <h4>El temporal deja el paseo cerrado, pero solo formalmente</h4>
-            <p>El municipio cierra el paseo indefinidamente por riesgo para la seguridad de las personas, tras los severos daños que dejó el temporal. Pone vallas en un extremo, pero deja abierto el otro, junto al futuro Parque Barón, sin ningún aviso de que no se debe entrar. Según la Municipalidad, el cierre se hizo sin decreto, como «actuación material de emergencia», y no ha enviado oficios al MOP pidiendo la reparación.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-muni-7985">respuesta de la Municipalidad, 2 dic 2026</a> · <a href="https://www.theclinic.cl/2026/07/26/cierran-el-paseo-wheelwright-de-valparaiso-hasta-nuevo-aviso-ingresar-al-sector-representa-un-riesgo-para-la-seguridad/" target="_blank" rel="noopener noreferrer">The Clinic, 26 jul</a> · <a href="https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/07/27/paseo-wheelwright-en-valparaiso-permanecera-cerrado-indefinidamente-tras-severos-danos-por-temporal.shtml" target="_blank" rel="noopener noreferrer">BioBioChile, 27 jul</a></p>
-          </article></li>
-
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>29 jul 2026</time><span class="tag">Marejadas y daños</span></header>
-            <h4>El MOP declara emergencia en Altamirano, no en el paseo</h4>
-            <p>La Resolución N° 137 autoriza obras por trato directo, con enrocado y una pantalla de hormigón, para un socavón en la avenida Altamirano. Es la única resolución de emergencia de esos temporales: el Paseo Wheelwright, con daño «Muy Grave», no se incluye.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-res-137-2026">Res. Ex. DGOP N° 137</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
-          </article></li>
-
-          <li class="ev" data-t="mar"><article class="card ev-card">
-            <header><time>17 oct 2026</time><span class="tag">Marejadas y daños</span></header>
-            <h4>Daños a la vista y reparación sin avances visibles</h4>
-            <p>Se anunció una inversión para reparar el paseo, sin monto ni plazo conocidos, y no se ven avances. El reportaje muestra daños graves a la vista.</p>
-            <p class="src">Fuente: <a href="https://www.meganoticias.cl/nacional/534153-tradicional-paseo-costero-wheelwright-valparaiso-presenta-graves-danos-marejadas-temporales-video-17-10-2026.html" target="_blank" rel="noopener noreferrer">Meganoticias, 17 oct 2026</a></p>
-          </article></li>
-
-          <li class="ev" data-t="ciu"><article class="card ev-card">
-            <header><time>Nov 2026</time><span class="tag">Ciudadanía</span></header>
-            <h4>Llegan las respuestas por Transparencia</h4>
-            <p>SENAPRED responde con sus reportes de las marejadas; Bienes Nacionales, con las inscripciones y el mapa de concesiones marítimas del borde; y la SEREMI de Vivienda entrega el convenio del Parque Barón, el acta de entrega del terreno y las actas de su Comité de Gestión. Los publicamos explicados.</p>
-            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}">Lo que dicen los documentos</a></p>
-          </article></li>
-
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>16 nov 2026</time><span class="tag">Paseo y obras</span></header>
-            <h4>El Municipio cuenta las luces: más de la mitad no enciende</h4>
-            <p>Alumbrado Público revisa los 48 postes del paseo: en los postes 1 a 18, 26 de 46 luminarias no encienden, y los postes 19 a 23 no se pudieron revisar por falta de acceso. Las luces de la Tornamesa fueron vandalizadas y su circuito está apagado.</p>
-            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#doc-catastro-luminarias">catastro de luminarias de la Municipalidad</a></p>
-          </article></li>
-
-          <li class="ev" data-t="obra"><article class="card ev-card">
-            <header><time>20 nov 2026</time><span class="tag">Paseo y obras</span></header>
-            <h4>La reparación sube a $4.001 millones y queda en reevaluación</h4>
-            <p>La DOP agrega a la conservación del paseo 467 metros de enrocado, porque el daño de julio lo hizo necesario, y su costo sube a $4.001 millones. El Ministerio de Desarrollo Social la deja en reevaluación. La DOP espera licitarla en el primer semestre de 2027.</p>
-            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">ficha IDI 40068325-0</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
-          </article></li>
-
-          <li class="ev" data-t="ciu"><article class="card ev-card">
-            <header><time>Dic 2026</time><span class="tag">Ciudadanía</span></header>
-            <h4>Responden Obras Portuarias, la Empresa Portuaria y el Municipio</h4>
-            <p>La DOP entrega los contratos de 2016–2017 y 2022–2023, y dice que no hay estudios de marejadas ni un acta que entregue el paseo al Municipio. La Empresa Portuaria descarta tener un comodato. La Municipalidad confirma que lo mantiene sin contrato propio. Ya están publicados y explicados.</p>
-            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#carpeta-obras">Lo que dicen los documentos</a></p>
-          </article></li>
-        </ol>
-      </li>
+@endunless
+@endforeach
     </ol>
 
     <div class="card open-q">

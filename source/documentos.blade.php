@@ -674,6 +674,7 @@
     if (k) el.scrollIntoView();
   }
   window.addEventListener('hashchange', mostrar);
+  mostrar();
 })();
 </script>
 @include('_partials.lectura-scripts')

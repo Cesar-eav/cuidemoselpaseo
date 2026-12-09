@@ -86,6 +86,10 @@
 @endforeach
     </nav>
 
+    <button type="button" class="bus-btn" id="bus-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="bus" aria-keyshortcuts="/ Control+K" aria-label="Buscar en el sitio" title="Buscar en el sitio (tecla /)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    </button>
+
     <button type="button" class="tb-btn" id="tb-btn" aria-expanded="false" aria-controls="tb-panel">
       <svg class="ham" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span class="pre">En esta página</span>
@@ -115,6 +119,8 @@
     </div>
   </div>
 </div>
+
+@include('_partials.buscador')
 
 <script>
 (function () {

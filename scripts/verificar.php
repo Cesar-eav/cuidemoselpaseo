@@ -11,6 +11,8 @@
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/archivos.php';
 
+use Paseo\Buscador;
+use Paseo\Cronograma;
 use Paseo\Documentos;
 use Paseo\Glosario;
 use Paseo\Sitio;
@@ -86,6 +88,26 @@ foreach (require Sitio::datos('propuesta.php') as $p) {
     }
 }
 
+// Cronograma de la portada: ids únicos, tipo válido, fuentes con un solo destino que existe
+$eventos = Cronograma::todos();
+$ids = array_column($eventos, 'id');
+$revisar(count($ids) === count(array_unique($ids)), 'Hay ids repetidos en datos/cronograma.php');
+foreach ($eventos as $e) {
+    $revisar((bool) preg_match('/^[a-z0-9-]+$/', $e['id']), "Cronograma: id inválido «{$e['id']}»");
+    $revisar(isset(Cronograma::TIPOS[$e['tipo']]), "Cronograma: tipo inválido en {$e['id']}");
+    $revisar(! empty($e['fuentes']), "Cronograma: {$e['id']} no tiene fuentes");
+    foreach ([...$e['fuentes'], ...(isset($e['ver']) ? [$e['ver']] : [])] as $f) {
+        $destinos = array_intersect_key($f, array_flip(['url', 'doc', 'carpeta', 'ruta', 'revista']));
+        $revisar(count($destinos) === 1 && ! empty($f['texto']), "Cronograma: una fuente de {$e['id']} necesita texto y un solo destino");
+        if (isset($f['url'])) {
+            $revisar(str_starts_with($f['url'], 'https://'), "Cronograma: {$e['id']} tiene una fuente externa sin https");
+        }
+        if (isset($f['doc'])) {
+            $revisar(Documentos::porId($f['doc']) !== null, "Cronograma: {$e['id']} cita un documento que no existe: {$f['doc']}");
+        }
+    }
+}
+
 // Archivos enlazados por los datos: existen y ninguno trae datos personales
 foreach (archivosEnlazados() as $ruta) {
     $revisar(! esProhibido($ruta), "Archivo con datos personales enlazado en los datos: {$ruta}");
@@ -134,6 +156,21 @@ foreach (require Sitio::datos('manifiesto.php') as $p) {
 foreach (require Sitio::datos('propuesta.php') as $p) {
     $revisar(str_contains($html['propuesta'], 'id="r-' . $p['id'] . '"'), "Propuesta: falta la razón {$p['id']}");
 }
+foreach (Cronograma::todos() as $e) {
+    $revisar(str_contains($html['index'], 'id="ev-' . $e['id'] . '"'), "Portada: falta el evento {$e['id']} del cronograma");
+}
+
+// Índice del buscador: JSON válido, con todos los tipos y sin marcas sin convertir. Sus enlaces se revisan abajo.
+$indice = is_file("{$build}/buscar.json") ? json_decode(file_get_contents("{$build}/buscar.json"), true) : null;
+$revisar(is_array($indice) && array_is_list($indice) && $indice, "No se generó {$build}/buscar.json o no es una lista JSON");
+foreach (is_array($indice) ? $indice : [] as $e) {
+    $revisar(isset($e['k'], $e['n'], $e['u'], Buscador::TIPOS[$e['k']]), 'Buscador: entrada incompleta o de tipo desconocido: ' . json_encode($e, JSON_UNESCAPED_UNICODE));
+    $texto = implode(' ', array_filter([$e['n'] ?? '', $e['m'] ?? '', $e['x'] ?? '', $e['a'] ?? '']));
+    $revisar(! str_contains($texto, '[[') && ! str_contains($texto, '**'), "Buscador: «{$e['n']}» tiene marcas sin convertir");
+}
+foreach (array_keys(Buscador::TIPOS) as $k) {
+    $revisar(in_array($k, array_column($indice ?? [], 'k'), true), "Buscador: no hay ninguna entrada de tipo {$k}");
+}
 
 // Cada término marcado en una página tiene su entrada en el glosario al pie
 foreach (['documentos', 'propuesta', 'mapa'] as $p) {
@@ -155,7 +192,12 @@ foreach ($html as $p => $h) {
     preg_match_all('/\sid="([^"]+)"/', $h, $m);
     $anclas[$p === 'index' ? '/' : "/{$p}"] = array_flip($m[1]);
 }
-foreach ($html as $p => $h) {
+// El índice del buscador entra en la revisión como una página más: sus enlaces (u, img) van en JSON con "\/"
+$fuentes = $html + ['buscar.json' => implode("\n", array_map(
+    fn ($e) => 'href="' . htmlspecialchars($e['u'] ?? '') . '"' . (isset($e['img']) ? ' src="' . htmlspecialchars($e['img']) . '"' : ''),
+    is_array($indice) ? $indice : []
+))];
+foreach ($fuentes as $p => $h) {
     // href, src y srcset, url('...') del CSS y rutas dentro de JSON (con "\/")
     $h = str_replace('\/', '/', $h);
     preg_match_all('#(?:href|src)="([^"]+)"|srcset="([^"]+)"|url\([\'"]?([^\'")]+)#', $h, $m, PREG_SET_ORDER);

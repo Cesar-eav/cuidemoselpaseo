@@ -8,15 +8,16 @@ Antes vivía en El Pionero, en `/cuidemoselpaseo`. Las vistas y los datos se tra
 
 | URL | Archivo | Datos |
 |---|---|---|
-| `/` | `source/index.blade.php` | `datos/manifiesto.php` (adelanto) |
+| `/` | `source/index.blade.php` | `datos/cronograma.php`, `datos/manifiesto.php` (adelanto) |
 | `/manifiesto` | `source/manifiesto.blade.php` | `datos/manifiesto.php` |
 | `/documentos` | `source/documentos.blade.php` | `datos/documentos.php`, `datos/glosario.php` |
 | `/propuesta` | `source/propuesta.blade.php` | `datos/propuesta.php` |
 | `/mapa` | `source/mapa.blade.php` | `datos/mapa.php`, `datos/mapa.geojson` |
 | `/galeria` | `source/galeria.blade.php` | `datos/galeria.php` |
 | (404) | `source/404.blade.php` | — |
+| `/buscar.json` | `source/buscar.blade.json` | índice del buscador, armado por `src/Buscador.php` con todos los anteriores |
 
-Las partes comunes (cabecera, barra superior, glosario, formulario) están en `source/_partials/`. El componente `<x-paseo.termino id="...">` está en `source/_components/paseo/`.
+Las partes comunes (cabecera, barra superior, buscador, glosario, formulario) están en `source/_partials/`. El componente `<x-paseo.termino id="...">` está en `source/_components/paseo/`.
 
 ## Requisitos
 
@@ -45,6 +46,8 @@ En local el formulario no envía nada (`/api/contacto` existe solo en Netlify). 
 - **Textos**: casi todo está en `datos/*.php`. Cada archivo explica su formato al comienzo. En los textos, `[[id]]` o `[[id|texto]]` enlaza un término del glosario y `**texto**` pone negrita.
 - **Términos nuevos**: se agregan a `datos/glosario.php`. Si una página usa un término que no existe, el build local falla y te dice cuál es.
 - **Documentos nuevos**: copia el PDF a `source/archivos/documentos/` (o pásalo con el script de abajo) y agrega su ficha a `datos/documentos.php`. Si un archivo no está, la ficha sale sin enlace y `verificar.php` lo reporta.
+- **Cronograma de la portada**: un evento por entrada en `datos/cronograma.php`, con sus fuentes.
+- **Buscador**: la lupa de la barra (o las teclas `/` y Ctrl+K) busca en el glosario, los documentos y sus hitos, el cronograma, las zonas del mapa, el manifiesto, la propuesta y la galería. Lo que se agrega a esos datos aparece solo. Para sumar otro tipo de contenido, se agrega en `src/Buscador.php`; cada resultado enlaza a un ancla que `verificar.php` revisa.
 - **Fotos nuevas**: ve las instrucciones al comienzo de `datos/galeria.php`. Cada foto necesita `<nombre>-800.webp` y `<nombre>-1800.webp` en `source/archivos/galeria/`.
 
 ### Copiar archivos desde El Pionero
@@ -82,7 +85,7 @@ Cada `git push` a `main` publica una versión nueva. Si `verificar.php` encuentr
 config.php / config.production.php   configuración de Jigsaw (dirección del sitio, Clarity, enlace a El Pionero)
 datos/                               contenido editable
 source/                              páginas Blade, parciales, componente y archivos públicos (archivos/, logo)
-src/                                 clases PHP: Glosario, Documentos, Galeria, Sitio y helpers route()/asset()
+src/                                 clases PHP: Glosario, Documentos, Galeria, Cronograma, Buscador, Sitio y helpers route()/asset()
 scripts/                             copiar-archivos.php, verificar.php
 netlify/functions/contacto.mjs       formulario → Telegram
 tests/                               tests de la función (node --test)

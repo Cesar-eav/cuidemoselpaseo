@@ -1,0 +1,2 @@
+{{-- Índice del buscador del sitio (Paseo\Buscador): lo descarga la ventana de _partials/buscador la primera vez que se abre. --}}
+{!! json_encode(\Paseo\Buscador::indice(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) !!}

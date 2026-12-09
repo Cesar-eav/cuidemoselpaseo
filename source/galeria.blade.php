@@ -332,7 +332,7 @@ section { padding-block: clamp(34px, 6vw, 72px); }
     <div>
   @if ($dest)
       <figure class="destacada{{ $dest['h'] > $dest['w'] ? ' v' : '' }}">
-        <button class="obra" type="button" data-i="{{ $dest['i'] }}" aria-label="Ampliar: {{ $dest['t'] }}">
+        <button class="obra" type="button" id="foto-{{ $dest['nombre'] }}" data-i="{{ $dest['i'] }}" aria-label="Ampliar: {{ $dest['t'] }}">
           <img src="{{ $dest['src2'] }}" srcset="{{ $dest['src'] }} 800w, {{ $dest['src2'] }} 1800w" sizes="(max-width: 900px) 100vw, 560px" alt="{{ $dest['d'] }}" width="{{ $dest['w'] }}" height="{{ $dest['h'] }}" loading="lazy" decoding="async">
         </button>
         <figcaption class="pie-nota">
@@ -375,7 +375,7 @@ section { padding-block: clamp(34px, 6vw, 72px); }
         $xl = ! $vertical && (++$nh % 7 === 0 || ! empty($sala['anchas']));
     @endphp
         <figure class="{{ $vertical ? 'v' : '' }}{{ $xl ? 'xl' : '' }}">
-          <button class="obra" type="button" data-i="{{ $f['i'] }}" aria-label="{{ $f['video'] ? 'Ver video' : 'Ampliar' }}: {{ $f['t'] }}">
+          <button class="obra" type="button" id="foto-{{ $f['nombre'] }}" data-i="{{ $f['i'] }}" aria-label="{{ $f['video'] ? 'Ver video' : 'Ampliar' }}: {{ $f['t'] }}">
             <img src="{{ $f['src'] }}" srcset="{{ $f['src'] }} 800w, {{ $f['src2'] }} 1800w" sizes="{{ $xl ? '(max-width: 560px) 100vw, 560px' : '(max-width: 560px) 50vw, 280px' }}" alt="{{ $f['d'] }}" width="{{ $f['w'] }}" height="{{ $f['h'] }}" loading="lazy" decoding="async">
       @if ($f['video'])
             <span class="play" aria-hidden="true">▶ Video</span>
@@ -473,6 +473,16 @@ section { padding-block: clamp(34px, 6vw, 72px); }
       dlg.showModal();
     });
   });
+  // Un enlace a #foto-{nombre} (desde el buscador) lleva a la foto y la abre en el visor
+  function abrirDesdeHash() {
+    var b = /^#foto-/.test(location.hash) ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!b || !b.matches('.obra[data-i]')) return;
+    b.scrollIntoView({ block: 'center' });
+    show(+b.getAttribute('data-i'));
+    if (!dlg.open) dlg.showModal();
+  }
+  window.addEventListener('hashchange', abrirDesdeHash);
+  abrirDesdeHash();
   q('.v-prev').addEventListener('click', function () { show(i - 1); });
   q('.v-next').addEventListener('click', function () { show(i + 1); });
   q('.v-cerrar').addEventListener('click', function () { dlg.close(); });
