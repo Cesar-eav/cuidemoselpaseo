@@ -394,8 +394,8 @@
     <p class="sec-intro">Las vamos a hacer por la <x-paseo.termino id="ley-transparencia">Ley de Transparencia</x-paseo.termino> y publicaremos las respuestas aquí y en <a href="{{ route('paseo.documentos') }}">Lo que dicen los documentos</a>.</p>
     <ol class="falta-lista">
       <li><b>¿A nombre de quién está la concesión de la franja del Paseo, desde cuándo y por cuánto tiempo?</b> El mapa de Bienes Nacionales la marca como <x-paseo.termino id="concesion-maritima">concesión marítima</x-paseo.termino>, pero su carta no dice el titular. Lo sabe la Subsecretaría para las Fuerzas Armadas.</li>
-      <li><b>¿De quién es el tramo entre la Rotonda y la Tornamesa?</b> Queda fuera del mapa de Bienes Nacionales y fuera del convenio del parque. Se lo preguntaremos a Bienes Nacionales.</li>
-      <li><b>¿Sigue vigente la concesión de 1965 al Club de Pesca y Caza, y la EPV obtuvo el comodato que pidió en 2004?</b> Son las dos únicas pistas de un titular que encontramos.</li>
+      <li><b>¿De quién es el tramo entre la Rotonda y la Tornamesa?</b> Queda fuera del mapa de Bienes Nacionales y fuera del convenio del parque, y la Empresa Portuaria dice que tampoco es recinto portuario. Se lo preguntaremos a Bienes Nacionales.</li>
+      <li><b>¿Sigue vigente la concesión de 1965 al Club de Pesca y Caza?</b> Es la única pista de un titular que nos queda: la otra, el comodato que la EPV pidió en 2004, la descartó la propia <a href="{{ route('paseo.documentos') }}#doc-gg-083">Empresa Portuaria</a> en diciembre de 2026.</li>
     </ol>
   </div>
 </section>

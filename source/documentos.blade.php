@@ -11,8 +11,13 @@
         'Acta de entrega' => '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/>',
         'Acta' => '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/>',
         'Solicitud' => '<path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.9 1.8c-.6.3-.9.7-.9 1.2"/><path d="M12 14.2v.01"/>',
+        'Contrato' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 11v7M14.5 12.5h-3.25a1.25 1.25 0 0 0 0 2.5h1.5a1.25 1.25 0 0 1 0 2.5H9.5"/>',
+        'Informe' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3M12 17v-6M16 17v-4"/>',
+        'Resolución' => '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 11l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/>',
+        'Decreto' => '<path d="M12 3v18M5 21h14"/><path d="M4 7h16"/><path d="M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+        'Ficha IDI' => '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><path d="M15.5 15.5l1.5 1.5 2.5-3"/>',
     ];
-    $colores = ['paseo' => 'var(--rust)', 'reglas' => 'var(--blue)', 'decisiones' => 'var(--teal)', 'bodega' => 'var(--ink-2)', 'preguntas' => 'var(--yellow)'];
+    $colores = ['paseo' => 'var(--rust)', 'obras' => 'var(--water)', 'municipio' => 'color-mix(in srgb, var(--rust) 55%, var(--yellow))', 'reglas' => 'var(--blue)', 'decisiones' => 'var(--teal)', 'bodega' => 'var(--ink-2)', 'preguntas' => 'var(--yellow)'];
 
     // Tramos del Paseo según los planos as built: metros desde el lado de Caleta Portales
     $tramos = [
@@ -29,11 +34,11 @@
     $metros = fn ($m) => number_format($m, 0, ',', '.');
 
     $actores = [
-        ['id' => 'epv', 'sigla' => 'EPV', 'parque' => 'Dueña del terreno. Recibe las utilidades del parque.', 'paseo' => 'En 2004 acordó pedir el sector del Paseo en comodato. No sabemos si hoy lo tiene.'],
+        ['id' => 'epv', 'sigla' => 'EPV', 'parque' => 'Dueña del terreno. Recibe las utilidades del parque.', 'paseo' => 'En 2004 acordó pedir el sector del Paseo en comodato. En 2026 respondió que no tiene comodato ni permisos sobre él, y que está fuera del recinto portuario.'],
         ['id' => 'minvu', 'sigla' => 'MINVU y SEREMI', 'parque' => 'Firmó el convenio y vota en el Comité. La SEREMI presidió la sesión de 2026 y tramita los cambios de normas.', 'paseo' => null],
         ['id' => 'serviu', 'sigla' => 'SERVIU', 'parque' => 'Construye el parque y responde por su cuidado, mantención y seguridad.', 'paseo' => null],
-        ['id' => 'municipio', 'sigla' => 'Municipio', 'parque' => 'Gestor territorial propuesto. En la Rotonda, solo aseo y seguridad, sin presupuesto propio.', 'paseo' => 'Según la DOP, lo tiene bajo tuición. Lo cerró en julio de 2026.'],
-        ['id' => 'dop', 'sigla' => 'MOP – DOP', 'parque' => null, 'paseo' => 'Lo construyó (2005–2008), lo reparó (2016–2017 y 2023) y calificó su daño en 2026.'],
+        ['id' => 'municipio', 'sigla' => 'Municipio', 'parque' => 'Gestor territorial propuesto. En la Rotonda, solo aseo y seguridad, sin presupuesto propio.', 'paseo' => 'Lo barre, ilumina y parcha con recursos de toda la comuna, sin contrato propio ni convenio con el MOP. Lo cerró en julio de 2026.'],
+        ['id' => 'dop', 'sigla' => 'MOP – DOP', 'parque' => null, 'paseo' => 'Lo construyó (2005–2008), gastó $1.875 millones en repararlo (2017 y 2023), calificó su daño en 2026 y prepara una conservación de $4.001 millones.'],
         ['id' => 'bienes-nacionales', 'sigla' => 'Bienes Nacionales', 'parque' => null, 'paseo' => 'Lleva el registro de los terrenos fiscales del borde. Nos respondió con el Ord. N° 4614.'],
         ['id' => 'subsecretaria-ffaa', 'sigla' => 'Subsecretaría FF.AA.', 'parque' => null, 'paseo' => 'Administra la franja de 80 metros donde está el Paseo y entrega sus concesiones marítimas.'],
         ['id' => 'senapred', 'sigla' => 'SENAPRED', 'parque' => null, 'paseo' => 'Coordina las alertas por marejadas y reunió los reportes de daños de julio de 2026.'],
@@ -210,7 +215,7 @@
         <span class="n" aria-hidden="true">01</span>
         <h3>El Estado calificó el daño del Paseo como «Muy Grave»</h3>
         <p>En julio de 2026 la <x-paseo.termino id="dop">Dirección de Obras Portuarias</x-paseo.termino> registró <x-paseo.termino id="socavon">socavones</x-paseo.termino> y <x-paseo.termino id="perdida-sustentacion">pérdida de sustentación</x-paseo.termino> del Paseo, «comprometiendo la seguridad de usuarios».</p>
-        <a class="ir" href="#doc-oficio-236">Ver el informe ↓</a>
+        <a class="ir" href="#doc-informe-danos-2026">Ver el informe ↓</a>
       </li>
       <li class="card" style="--c: var(--blue)">
         <span class="n" aria-hidden="true">02</span>
@@ -221,7 +226,7 @@
       <li class="card" style="--c: var(--teal)">
         <span class="n" aria-hidden="true">03</span>
         <h3>Parque y Paseo se tocan, pero se cuidan por separado</h3>
-        <p>El parque llega hasta la Rotonda y ya cuida su propio paseo costero hasta el Muelle Barón. Desde ahí, el Paseo Wheelwright queda fuera de su <x-paseo.termino id="poligono">polígono</x-paseo.termino> y a cargo del Municipio.</p>
+        <p>El parque llega hasta la Rotonda y ya cuida su propio paseo costero hasta el Muelle Barón. Desde ahí, el Paseo Wheelwright queda fuera de su <x-paseo.termino id="poligono">polígono</x-paseo.termino>. Lo barre el Municipio y lo repara el MOP, pero ningún documento le entrega a nadie su mantención.</p>
         <a class="ir" href="#mapa">Ver el mapa ↓</a>
       </li>
       <li class="card" style="--c: var(--yellow)">
@@ -343,9 +348,9 @@
         <h3>Fuera del polígono: Paseo Wheelwright</h3>
         <ul>
           <li>Lo construyó y lo ha reparado el <x-paseo.termino id="mop">MOP</x-paseo.termino>, por medio de su <x-paseo.termino id="dop">Dirección de Obras Portuarias</x-paseo.termino>.</li>
-          <li>A cargo hoy: el Municipio, bajo <x-paseo.termino id="tuicion">tuición</x-paseo.termino> municipal según la DOP.</li>
+          <li>A cargo hoy: el Municipio, con personal y recursos de toda la comuna. La DOP habló de <x-paseo.termino id="tuicion">tuición</x-paseo.termino> municipal, pero no hay acta ni convenio que se la entregue.</li>
           <li>Terreno: <x-paseo.termino id="terreno-playa">terreno de playa</x-paseo.termino> del <x-paseo.termino id="fisco">Fisco</x-paseo.termino>, que no se puede vender. Su uso lo entrega la <x-paseo.termino id="subsecretaria-ffaa">Subsecretaría para las Fuerzas Armadas</x-paseo.termino>; quién tiene hoy la concesión, por aclarar.</li>
-          <li>Mantención: sin un contrato permanente conocido.</li>
+          <li>Mantención: sin contrato ni presupuesto propios. La próxima reparación, de $4.001 millones con enrocado, sigue en evaluación y se licitaría en 2027.</li>
         </ul>
       </div>
     </div>
@@ -358,7 +363,7 @@
   <div class="wrap">
     <p class="eyebrow">4 · Línea de tiempo</p>
     <h2>Los documentos, en orden</h2>
-    <p class="sec-intro">De los planos de 2005 a las respuestas de noviembre de 2026. Cada hito lleva a la ficha de su documento.</p>
+    <p class="sec-intro">De los planos de 2005 a las respuestas de diciembre de 2026. Cada hito lleva a la ficha de su documento.</p>
     <ol class="tl">
 @foreach (D::hitos() as $h)
 @php $doc = D::porId($h['doc']); @endphp
@@ -376,7 +381,7 @@
   <div class="wrap">
     <p class="eyebrow">5 · Los documentos</p>
     <h2>Uno por uno, explicados</h2>
-    <p class="sec-intro">Ordenados en cinco carpetas. Usa los botones para ver solo una.</p>
+    <p class="sec-intro">Ordenados en siete carpetas. Usa los botones para ver solo una.</p>
     <div class="chips" role="group" aria-label="Filtrar por carpeta">
       <button class="chip" type="button" data-f="all" aria-pressed="true">Todas</button>
 @foreach ($carpetas as $c)
@@ -645,7 +650,7 @@
   <div class="wrap">
     <div class="lane" role="presentation"></div>
     <p><span class="name">Cuidemos el Paseo Wheelwright</span> · Valparaíso · <a href="https://www.instagram.com/cuidemospaseowheelwright/" target="_blank" rel="noopener noreferrer">Instagram @cuidemospaseowheelwright</a></p>
-    <p>Resúmenes y explicaciones del movimiento Cuidemos el Paseo Wheelwright. Las citas son textuales y llevan la página del documento original. Actualizado en noviembre de 2026. <a href="{{ route('paseo.index') }}#cronograma">Ver el cronograma del Paseo</a> · <a href="{{ route('paseo.manifiesto') }}">Leer el manifiesto</a>.</p>
+    <p>Resúmenes y explicaciones del movimiento Cuidemos el Paseo Wheelwright. Las citas son textuales y llevan la página del documento original. Actualizado en diciembre de 2026. <a href="{{ route('paseo.index') }}#cronograma">Ver el cronograma del Paseo</a> · <a href="{{ route('paseo.manifiesto') }}">Leer el manifiesto</a>.</p>
   </div>
 </footer>
 

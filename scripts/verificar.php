@@ -92,6 +92,9 @@ foreach (archivosEnlazados() as $ruta) {
     $revisar(is_file(Sitio::publico($ruta)), "Falta el archivo source/{$ruta} (php scripts/copiar-archivos.php <origen>)");
 }
 $revisar(Documentos::porId('ord-4614')['archivo'] === 'ORD_4614-publico.pdf', 'El ORD 4614 debe enlazar la copia con el correo tapado');
+$revisar(Documentos::porId('gg-083')['archivo'] === 'epv/GG_083-publico.pdf', 'La carta GG/083 debe enlazar la copia con el correo tapado');
+$revisar(Documentos::porId('ord-dop-1061')['archivo'] === 'mop/ORD_DOP_1061-publico.pdf', 'El Ord. DOP 1061 debe enlazar la copia con el correo tapado');
+$revisar(in_array('epv/SEP_411-publico.pdf', array_column(Documentos::porId('gg-083')['anexos'], 'archivo'), true), 'La carta SEP 411 debe enlazarse en su copia con el correo tapado');
 
 // ── Sitio compilado ──────────────────────────────────────────────────────────────────────────────
 

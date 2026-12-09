@@ -153,6 +153,14 @@ return [
         'ejemplo' => 'Puede proponer cambios al convenio. Es donde debe plantearse que el Paseo entre al sistema del parque.',
     ],
     [
+        'id' => 'sep',
+        'termino' => 'SEP (Sistema de Empresas Públicas)',
+        'categoria' => 'instituciones',
+        'corto' => 'Organismo de CORFO que supervisa a las empresas del Estado, entre ellas las empresas portuarias.',
+        'largo' => 'Nombra a sus directorios y controla su gestión, pero no administra los puertos: eso lo hace cada empresa portuaria.',
+        'ejemplo' => 'Nuestra pregunta a la EPV pasó por CORFO y el SEP antes de llegar a la Empresa.',
+    ],
+    [
         'id' => 'cogrid',
         'termino' => 'COGRID',
         'categoria' => 'instituciones',
@@ -251,12 +259,28 @@ return [
         'ejemplo' => 'La lámina F1 muestra el corte tipo del Paseo en el tramo Miradores.',
     ],
     [
+        'id' => 'transparencia-activa',
+        'termino' => 'Transparencia activa',
+        'categoria' => 'tramites',
+        'corto' => 'La información que un organismo debe publicar en su web sin que nadie se la pida.',
+        'largo' => 'Es la otra cara de la Ley 20.285: además de responder solicitudes, los organismos publican su estructura, normas, contratos y gastos. A las empresas del Estado, como la EPV, la ley solo les exige esta parte.',
+        'ejemplo' => 'Por eso la EPV dijo que no estaba obligada a entregarnos el acuerdo de directorio de 2004.',
+    ],
+    [
+        'id' => 'liquidacion',
+        'termino' => 'Liquidación de un contrato',
+        'categoria' => 'tramites',
+        'corto' => 'El cierre de cuentas de una obra pública: cuánto costó al final y qué se le paga o devuelve al contratista.',
+        'largo' => 'Se aprueba con una resolución después de la recepción definitiva. Suma el monto adjudicado, las modificaciones y los reajustes, y libera las garantías.',
+        'ejemplo' => 'La liquidación de la conservación de 2022–2023 muestra que se pagaron $778 millones por una obra con presupuesto oficial de $408 millones.',
+    ],
+    [
         'id' => 'ley-transparencia',
         'termino' => 'Ley de Transparencia (Ley 20.285)',
         'categoria' => 'tramites',
         'corto' => 'Ley que da a cualquier persona el derecho a pedir información a los organismos del Estado.',
         'largo' => 'Se pide en el Portal de Transparencia. El organismo tiene 20 días hábiles para responder, prorrogables por 10. Si no responde o responde incompleto, se puede reclamar ante el Consejo para la Transparencia.',
-        'ejemplo' => 'Así obtuvimos el convenio y las actas del parque y los reportes de SENAPRED.',
+        'ejemplo' => 'Así obtuvimos el convenio y las actas del parque, los reportes de SENAPRED y los contratos de las obras del Paseo.',
     ],
     [
         'id' => 'amparo',
@@ -280,7 +304,7 @@ return [
         'categoria' => 'tramites',
         'corto' => 'Contratación sin concurso, con un proveedor elegido directamente.',
         'largo' => 'La ley lo permite solo en casos excepcionales.',
-        'ejemplo' => 'El convenio del parque lo admite para la mantención solo si la EPV lo autoriza antes.',
+        'ejemplo' => 'El convenio del parque lo admite para la mantención solo si la EPV lo autoriza antes. En julio de 2026 el MOP lo usó para la emergencia de la avenida Altamirano.',
     ],
     [
         'id' => 'tdr',
@@ -330,7 +354,7 @@ return [
         'categoria' => 'gestion',
         'corto' => 'Bien que pertenece a todos y que cualquiera puede usar, como las calles, las plazas y las playas.',
         'largo' => 'No se puede vender ni cerrar para uso privado. Normalmente lo administra el municipio o el ministerio que corresponda. Es distinto de un bien fiscal, que es del Estado como dueño.',
-        'ejemplo' => 'El acta de junio de 2026 dice que el parque no tiene calidad de BNUP. Bienes Nacionales no dijo si el Paseo lo es: entregó inscripciones de terrenos fiscales de playa.',
+        'ejemplo' => 'El acta de junio de 2026 dice que el parque no tiene calidad de BNUP. Bienes Nacionales no dijo si el Paseo lo es: entregó inscripciones de terrenos fiscales de playa. El informe de daños de la DOP de julio de 2026 lo anota, de forma preliminar, como BNUP a cargo de la Municipalidad.',
     ],
     [
         'id' => 'fisco',
@@ -370,7 +394,7 @@ return [
         'categoria' => 'gestion',
         'corto' => 'Préstamo gratuito de un bien para que otro lo use, con la obligación de cuidarlo y devolverlo.',
         'largo' => 'Quien lo recibe responde por el bien mientras lo usa. Puede durar décadas.',
-        'ejemplo' => 'En 2004 el directorio de la EPV acordó pedir en comodato el sector del Paseo por 90 años.',
+        'ejemplo' => 'En 2004 el directorio de la EPV acordó pedir en comodato el sector del Paseo por 90 años. En diciembre de 2026 la EPV nos respondió que no existe ningún comodato sobre el Paseo.',
     ],
     [
         'id' => 'tuicion',
@@ -378,7 +402,7 @@ return [
         'categoria' => 'gestion',
         'corto' => 'Tener algo a cargo: cuidarlo y responder por él.',
         'largo' => 'No siempre significa ser el dueño: se puede tener tuición sobre un bien ajeno.',
-        'ejemplo' => 'En enero de 2025 la Dirección de Obras Portuarias dijo que el Paseo está bajo tuición municipal.',
+        'ejemplo' => 'En enero de 2025 la Dirección de Obras Portuarias dijo que el Paseo está bajo tuición municipal, pero en diciembre de 2026 nos respondió que no existe un acta ni un convenio que se lo haya entregado al Municipio.',
     ],
     [
         'id' => 'concesion',
@@ -426,7 +450,7 @@ return [
         'categoria' => 'gestion',
         'corto' => 'Ficha de un proyecto de inversión pública en el sistema del Ministerio de Desarrollo Social.',
         'largo' => 'Todo proyecto que pide fondos públicos se registra con un código y pasa por una evaluación.',
-        'ejemplo' => 'La construcción del Parque Barón es la ficha IDI 40015589.',
+        'ejemplo' => 'La construcción del Parque Barón es la ficha IDI 40015589. La reparación del Paseo que prepara la DOP es la 40068325-0.',
     ],
     [
         'id' => 'rs',
@@ -434,7 +458,7 @@ return [
         'categoria' => 'gestion',
         'corto' => 'Visto bueno del Ministerio de Desarrollo Social para que un proyecto reciba fondos públicos.',
         'largo' => 'Evalúa si el proyecto es socialmente rentable. Si el proyecto cambia o se atrasa, se reevalúa.',
-        'ejemplo' => 'El parque obtuvo su «continuidad favorable» en septiembre de 2023.',
+        'ejemplo' => 'El parque obtuvo su «continuidad favorable» en septiembre de 2023. La conservación del Paseo quedó en reevaluación en noviembre de 2026, sin RS todavía.',
     ],
     [
         'id' => 'ficha-conservacion',

@@ -58,13 +58,13 @@ php scripts/copiar-archivos.php ../elpionero/public/cuidemos_el_paseo
 
 ### Transparencia y datos personales
 
-Las **solicitudes** de Transparencia se muestran como un resumen de lo pedido. Su PDF no se publica, porque el comprobante trae el correo personal de quien la hizo. Las **respuestas** oficiales sí se enlazan. Del ORD N° 4614 se publica la copia `ORD_4614-publico.pdf`, que tiene el correo tapado.
+Las **solicitudes** de Transparencia se muestran como un resumen de lo pedido. Su PDF no se publica, porque el comprobante trae el correo personal de quien la hizo. Las **respuestas** oficiales sí se enlazan. Las que traen el correo del solicitante se publican en una copia con el correo tapado (solo imagen, sin texto): `ORD_4614-publico.pdf`, `mop/ORD_DOP_1061-publico.pdf` (carta + minuta), `epv/GG_083-publico.pdf` y `epv/SEP_411-publico.pdf`.
 
-`Solicitud_*.pdf` y `ORD_4614.pdf` (el original) no deben estar en `source/`. El script de copia no los copia, y el build falla si aparecen o si alguna página los enlaza.
+`Solicitud_*.pdf` y los originales con correo (`ORD_4614.pdf`, `83.pdf`, `Ord. DOP N° 1061…`, `Carta SEP N°411…`) no deben estar en `source/`. El script de copia no los copia, y el build falla si aparecen o si alguna página los enlaza.
 
 ## Publicar en Netlify
 
-1. Sube este repositorio a GitHub (o GitLab o Bitbucket). Pesa unos 155 MB por los PDF, las fotos y los videos. Ningún archivo pasa de 50 MB.
+1. Sube este repositorio a GitHub (o GitLab o Bitbucket). Pesa unos 210 MB por los PDF, las fotos y los videos. Ningún archivo pasa de 50 MB.
 2. En Netlify, elige **Add new project → Import an existing project** y selecciona el repositorio. `netlify.toml` ya define el comando de build, la carpeta `build_production` y la carpeta de funciones, así que no hay que llenar nada más.
 3. En **Project configuration → Environment variables**, agrega `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`, con los mismos valores del `.env` de El Pionero.
 4. Lanza el deploy. En el log deberías ver `✓ Sitio verificado` antes de `Site is live`.

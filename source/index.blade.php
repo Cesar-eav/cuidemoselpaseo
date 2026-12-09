@@ -443,10 +443,10 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
   <div class="wrap">
     <div class="card status">
       <div class="status-intro">
-        <span class="pill">Estado al 21 de octubre de 2026</span>
+        <span class="pill">Estado al 9 de diciembre de 2026</span>
         <h2>Un paseo que se puede recuperar</h2>
         <p>El paseo es un <b>espacio público clave para moverse y disfrutar del mar,</b> y una alternativa segura a la avenida España para peatones y ciclistas.</p>
-        <p>Hoy está cerrado: las marejadas de fines de 2024 dañaron parte de la estructura, la reparación aún no se licita y la mantención diaria no alcanza. Ante el deterioro por negligencia, el Municipio cerró el Paseo instalando rejas, dejandonos sin alternativa segura para transitar.</p>
+        <p>Hoy está cerrado: las marejadas de fines de 2024 y de julio de 2026 dañaron parte de la estructura, la reparación aún no se licita (Obras Portuarias espera hacerlo en 2027) y la mantención diaria no alcanza. Ante el deterioro por negligencia, el Municipio cerró el Paseo instalando rejas, dejandonos sin alternativa segura para transitar.</p>
       </div>
 
       <div class="props">
@@ -459,7 +459,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
             </div>
             <p>Que la mantención del paseo quede a cargo de <b>quien administre el Parque Barón,</b> con presupuesto propio y estándares claros de limpieza, iluminación y seguridad.</p>
             <dl class="prop-vs">
-              <dt>Hoy</dt><dd>Depende del municipio, que no ha logrado sostenerla.</dd>
+              <dt>Hoy</dt><dd>Depende del municipio, sin contrato ni acuerdo escrito, y no ha logrado sostenerla.</dd>
               <dt class="yes">Propuesta</dt><dd>Un responsable, recursos asegurados y metas que se puedan revisar.</dd>
             </dl>
           </li>
@@ -491,10 +491,10 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <p class="src">Fuente: El Pionero de Valparaíso, especial de enero de 2026 (<a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">ver revista</a>)</p>
         </div>
         <div class="meter" style="--c: var(--asfalto)">
-          <div class="m-num">48 <small>de 96 luminarias</small></div>
-          <div class="bar" role="img" aria-label="50 por ciento"><span style="width: 50%"></span></div>
-          <p>Estaban apagadas en noviembre de 2025. En diciembre, 44 seguían sin funcionar.</p>
-          <p class="src">Fuente: El Pionero de Valparaíso, especial de enero de 2026</p>
+          <div class="m-num">26 <small>de 46 luminarias</small></div>
+          <div class="bar" role="img" aria-label="57 por ciento"><span style="width: 56.5%"></span></div>
+          <p>No encendían en los postes 1 a 18 en noviembre de 2026. Otras 14 no se pudieron revisar. En total, el paseo tiene 90 luminarias.</p>
+          <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#doc-catastro-luminarias">catastro de Alumbrado Público, 16 nov 2026</a>. Un año antes, en noviembre de 2025, El Pionero contó 48 apagadas.</p>
         </div>
       </div>
       </div>
@@ -570,8 +570,8 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li class="ev" data-t="obra"><article class="card ev-card">
             <header><time>Ago 2004</time><span class="tag">Paseo y obras</span></header>
             <h4>La Empresa Portuaria pide el paseo en comodato</h4>
-            <p>El directorio de la Empresa Portuaria Valparaíso acuerda pedir en comodato, por 90 años, el sector del Paseo Wheelwright. Hoy queda por aclarar quién es titular del terreno.</p>
-            <p class="src">Fuente: <a href="https://www.mundomaritimo.cl/noticias/editor/1982" target="_blank" rel="noopener noreferrer">MundoMarítimo, desde El Mercurio de Valparaíso, 13 ago 2004</a></p>
+            <p>El directorio de la Empresa Portuaria Valparaíso acuerda pedir en comodato, por 90 años, el sector del Paseo Wheelwright. En diciembre de 2026 la Empresa nos respondió que no existe ningún comodato sobre el paseo y que está fuera del recinto portuario.</p>
+            <p class="src">Fuentes: <a href="https://www.mundomaritimo.cl/noticias/editor/1982" target="_blank" rel="noopener noreferrer">MundoMarítimo, desde El Mercurio de Valparaíso, 13 ago 2004</a> · <a href="{{ route('paseo.documentos') }}#doc-gg-083">carta GG/083 de la EPV, 1 dic 2026</a></p>
           </article></li>
         </ol>
       </li>
@@ -642,15 +642,15 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li class="ev" data-t="obra"><article class="card ev-card">
             <header><time>Ene – feb 2017</time><span class="tag">Paseo y obras</span></header>
             <h4>Se adjudica la reparación por $588 millones</h4>
-            <p>La obra se adjudica a Francisco Huenchunir Díaz por $588.004.902, con un plazo de 150 días, cerca de cinco meses. Incluye reparar el pavimento y los decks de madera, y reconstruir muros de enrocado y hormigón para proteger el sector de socavones.</p>
-            <p class="src">Fuentes: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-LR16" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-LR16</a> · <a href="https://www.maritimoportuario.cl/mp/invierten-588-millones-para-recuperar-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a> · <a href="https://www.radiofestival.cl/inicio-de-obras-de-conservacion-de-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
+            <p>La obra se adjudica a Francisco Huenchuñir Díaz por $588.004.902, con un plazo de 150 días, cerca de cinco meses. Incluye reparar el pavimento y los decks de madera, y reconstruir muros de enrocado y hormigón para proteger el sector de socavones. Con dos modificaciones, terminó costando $747,5 millones.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-conservacion-2016">contrato y presupuesto final, entregados por la DOP</a> · <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-LR16" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-LR16</a> · <a href="https://www.maritimoportuario.cl/mp/invierten-588-millones-para-recuperar-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a> · <a href="https://www.radiofestival.cl/inicio-de-obras-de-conservacion-de-paseo-wheelwright-en-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
           </article></li>
 
           <li class="ev" data-t="obra"><article class="card ev-card">
             <header><time>11 oct 2017</time><span class="tag">Paseo y obras</span></header>
             <h4>Termina la primera etapa y se adjudica una segunda por $338 millones</h4>
-            <p>La segunda etapa se adjudica a INCOSS Ingenieros Constructores por $337.645.269, bajo el presupuesto de $438 millones. Incluye escaños de hormigón, pintura de barandas y sombreaderos de madera. El MOP habla de más de $1.100 millones invertidos en total, pero las dos adjudicaciones suman $926 millones, por eso pediremos los contratos.</p>
-            <p class="src">Fuentes: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-9-O117" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-9-O117</a> · <a href="https://www.maritimoportuario.cl/mp/concluye-primera-etapa-de-reparacion-en-paseo-wheelwright-debido-a-marejadas/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a></p>
+            <p>La segunda etapa se adjudica a INCOSS Ingenieros Constructores por $337.645.269, bajo el presupuesto de $438 millones. Incluye escaños de hormigón, pintura de barandas y sombreaderos de madera. Según la DOP, la segunda etapa costó al final $398,6 millones. Con las modificaciones, las dos etapas sumaron $1.146 millones, lo que calza con los «más de $1.100 millones» que anunció el MOP.</p>
+            <p class="src">Fuentes: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-9-O117" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-9-O117</a> · <a href="https://www.maritimoportuario.cl/mp/concluye-primera-etapa-de-reparacion-en-paseo-wheelwright-debido-a-marejadas/" target="_blank" rel="noopener noreferrer">Marítimo Portuario</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
           </article></li>
         </ol>
       </li>
@@ -661,8 +661,8 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li class="ev" data-t="obra"><article class="card ev-card">
             <header><time>Mar 2023</time><span class="tag">Paseo y obras</span></header>
             <h4>Obras de conservación del MOP</h4>
-            <p>El MOP inicia trabajos de conservación por $558 millones entre Caleta Portales y la zona de miradores: pavimentos, iluminación, mobiliario y una rampa de acceso universal a la playa. Coinciden con la licitación 1267-22-O122, publicada en julio de 2022 con un presupuesto de $407,7 millones y tres ofertas. Mercado Público no publica a quién se adjudicó ni por qué el monto anunciado es mayor.</p>
-            <p class="src">Fuentes: <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-O122" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-O122</a> · <a href="https://radiosomos.cl/region/valparaiso-ministerio-de-obras-publicas-inicio-mejoras-en-el-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Somos</a> · <a href="https://www.radiofestival.cl/mop-comenzo-obras-de-mantencion-en-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
+            <p>El MOP inicia trabajos de conservación entre Caleta Portales y la zona de sombreaderos: pavimentos, iluminación, mobiliario y una rampa de acceso universal a la playa. La licitación 1267-22-O122 tenía un presupuesto oficial de $407,7 millones, pero se adjudicó a Infraestructura Caminera SpA por $558,5 millones, un 37 % más. Con modificaciones y reajuste se pagaron $778 millones. La obra terminó en noviembre de 2023 y se recibió con 12 observaciones, que se terminaron de subsanar un año después.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-conservacion-2023">contrato y liquidación, entregados por la DOP</a> · <a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-O122" target="_blank" rel="noopener noreferrer">Mercado Público, licitación 1267-22-O122</a> · <a href="https://radiosomos.cl/region/valparaiso-ministerio-de-obras-publicas-inicio-mejoras-en-el-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Somos</a> · <a href="https://www.radiofestival.cl/mop-comenzo-obras-de-mantencion-en-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer">Radio Festival</a></p>
           </article></li>
         </ol>
       </li>
@@ -685,8 +685,8 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li class="ev" data-t="obra"><article class="card ev-card">
             <header><time>5 ene 2025</time><span class="tag">Paseo y obras</span></header>
             <h4>El MOP dice que el paseo está bajo tuición municipal</h4>
-            <p>La Dirección de Obras Portuarias señala que el paseo está bajo tuición municipal y anuncia trabajos de conservación mayor para mediados de 2025. Las obras no fueron ejecutadas.</p>
-            <p class="src">Fuentes: <a href="https://www.mercuriovalpo.cl/impresa/2025/01/05/full/cuerpo-principal/8" target="_blank" rel="noopener noreferrer">El Mercurio de Valparaíso</a> · <a href="https://cpichile.org/mop-evalua-proyectos-para-afrontar-danos-en-borde-costero/" target="_blank" rel="noopener noreferrer">CPI Chile (republicación)</a></p>
+            <p>La Dirección de Obras Portuarias señala que el paseo está bajo tuición municipal y anuncia trabajos de conservación mayor para mediados de 2025. Las obras no fueron ejecutadas. En diciembre de 2026, la propia DOP nos respondió que no existe un acta ni un convenio con que le haya entregado la mantención del paseo al Municipio.</p>
+            <p class="src">Fuentes: <a href="https://www.mercuriovalpo.cl/impresa/2025/01/05/full/cuerpo-principal/8" target="_blank" rel="noopener noreferrer">El Mercurio de Valparaíso</a> · <a href="https://cpichile.org/mop-evalua-proyectos-para-afrontar-danos-en-borde-costero/" target="_blank" rel="noopener noreferrer">CPI Chile (republicación)</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
           </article></li>
 
           <li class="ev" data-t="ciu"><article class="card ev-card">
@@ -694,6 +694,13 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
             <h4>Se documenta el abandono y el municipio interviene 580 m</h4>
             <p>El municipio, junto a voluntarios, interviene 580 m del paseo. Quedan sin atender 720 m de los 1.300 m en mal estado.</p>
             <p class="src">Fuente: <a href="{{ route('revista.show', 'especial-paseo-wheelwright-entre-el-potencial-y-el-olvido') }}">El Pionero de Valparaíso, especial de enero de 2026</a> · <a href="{{ route('paseo.galeria') }}#registro">Ver las fotos →</a></p>
+          </article></li>
+
+          <li class="ev" data-t="obra"><article class="card ev-card">
+            <header><time>19 dic 2025</time><span class="tag">Paseo y obras</span></header>
+            <h4>Obras Portuarias postula la conservación mayor</h4>
+            <p>La DOP ingresa al Banco Integrado de Proyectos la «Conservación borde costero Wheelwright», que queda admisible por unos $2.300 millones, sin enrocado. Es la conservación que anunció para 2025, y se financiaría con el presupuesto de 2027.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">ficha IDI 40068325-0</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
           </article></li>
         </ol>
       </li>
@@ -711,15 +718,22 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li class="ev" data-t="mar"><article class="card ev-card">
             <header><time>17 jul 2026</time><span class="tag">Marejadas y daños</span></header>
             <h4>Obras Portuarias califica el daño como «Muy Grave»</h4>
-            <p>En el informe del MOP del 24 de julio, la Dirección de Obras Portuarias registra que las marejadas «generaron socavones y pérdida de sustentación del paseo peatonal, comprometiendo la seguridad de usuarios». Los reportes de SENAPRED suman daños en rellenos, parrillas de acero y pavimento.</p>
-            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#doc-oficio-236">Oficio N° 236 de SENAPRED, pág. 186</a></p>
+            <p>En el informe del MOP del 24 de julio, la Dirección de Obras Portuarias registra que las marejadas «generaron socavones y pérdida de sustentación del paseo peatonal, comprometiendo la seguridad de usuarios». Su informe de daños, del mismo 17 de julio, anota daños en rellenos, parrillas de acero, pavimento y madera, y estima el arreglo en unos $55 millones.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-oficio-236">Oficio N° 236 de SENAPRED, pág. 186</a> · <a href="{{ route('paseo.documentos') }}#doc-informe-danos-2026">informe de daños de la DOP</a></p>
           </article></li>
 
           <li class="ev" data-t="mar"><article class="card ev-card">
             <header><time>Jul 2026</time><span class="tag">Marejadas y daños</span></header>
             <h4>El temporal deja el paseo cerrado, pero solo formalmente</h4>
-            <p>El municipio cierra el paseo indefinidamente por riesgo para la seguridad de las personas, tras los severos daños que dejó el temporal. Pone vallas en un extremo, pero deja abierto el otro, junto al futuro Parque Barón, sin ningún aviso de que no se debe entrar.</p>
-            <p class="src">Fuentes: <a href="https://www.theclinic.cl/2026/07/26/cierran-el-paseo-wheelwright-de-valparaiso-hasta-nuevo-aviso-ingresar-al-sector-representa-un-riesgo-para-la-seguridad/" target="_blank" rel="noopener noreferrer">The Clinic, 26 jul</a> · <a href="https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/07/27/paseo-wheelwright-en-valparaiso-permanecera-cerrado-indefinidamente-tras-severos-danos-por-temporal.shtml" target="_blank" rel="noopener noreferrer">BioBioChile, 27 jul</a></p>
+            <p>El municipio cierra el paseo indefinidamente por riesgo para la seguridad de las personas, tras los severos daños que dejó el temporal. Pone vallas en un extremo, pero deja abierto el otro, junto al futuro Parque Barón, sin ningún aviso de que no se debe entrar. Según la Municipalidad, el cierre se hizo sin decreto, como «actuación material de emergencia», y no ha enviado oficios al MOP pidiendo la reparación.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-muni-7985">respuesta de la Municipalidad, 2 dic 2026</a> · <a href="https://www.theclinic.cl/2026/07/26/cierran-el-paseo-wheelwright-de-valparaiso-hasta-nuevo-aviso-ingresar-al-sector-representa-un-riesgo-para-la-seguridad/" target="_blank" rel="noopener noreferrer">The Clinic, 26 jul</a> · <a href="https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/07/27/paseo-wheelwright-en-valparaiso-permanecera-cerrado-indefinidamente-tras-severos-danos-por-temporal.shtml" target="_blank" rel="noopener noreferrer">BioBioChile, 27 jul</a></p>
+          </article></li>
+
+          <li class="ev" data-t="mar"><article class="card ev-card">
+            <header><time>29 jul 2026</time><span class="tag">Marejadas y daños</span></header>
+            <h4>El MOP declara emergencia en Altamirano, no en el paseo</h4>
+            <p>La Resolución N° 137 autoriza obras por trato directo, con enrocado y una pantalla de hormigón, para un socavón en la avenida Altamirano. Es la única resolución de emergencia de esos temporales: el Paseo Wheelwright, con daño «Muy Grave», no se incluye.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-res-137-2026">Res. Ex. DGOP N° 137</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
           </article></li>
 
           <li class="ev" data-t="mar"><article class="card ev-card">
@@ -735,6 +749,27 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
             <p>SENAPRED responde con sus reportes de las marejadas; Bienes Nacionales, con las inscripciones y el mapa de concesiones marítimas del borde; y la SEREMI de Vivienda entrega el convenio del Parque Barón, el acta de entrega del terreno y las actas de su Comité de Gestión. Los publicamos explicados.</p>
             <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}">Lo que dicen los documentos</a></p>
           </article></li>
+
+          <li class="ev" data-t="obra"><article class="card ev-card">
+            <header><time>16 nov 2026</time><span class="tag">Paseo y obras</span></header>
+            <h4>El Municipio cuenta las luces: más de la mitad no enciende</h4>
+            <p>Alumbrado Público revisa los 48 postes del paseo: en los postes 1 a 18, 26 de 46 luminarias no encienden, y los postes 19 a 23 no se pudieron revisar por falta de acceso. Las luces de la Tornamesa fueron vandalizadas y su circuito está apagado.</p>
+            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#doc-catastro-luminarias">catastro de luminarias de la Municipalidad</a></p>
+          </article></li>
+
+          <li class="ev" data-t="obra"><article class="card ev-card">
+            <header><time>20 nov 2026</time><span class="tag">Paseo y obras</span></header>
+            <h4>La reparación sube a $4.001 millones y queda en reevaluación</h4>
+            <p>La DOP agrega a la conservación del paseo 467 metros de enrocado, porque el daño de julio lo hizo necesario, y su costo sube a $4.001 millones. El Ministerio de Desarrollo Social la deja en reevaluación. La DOP espera licitarla en el primer semestre de 2027.</p>
+            <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">ficha IDI 40068325-0</a> · <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP</a></p>
+          </article></li>
+
+          <li class="ev" data-t="ciu"><article class="card ev-card">
+            <header><time>Dic 2026</time><span class="tag">Ciudadanía</span></header>
+            <h4>Responden Obras Portuarias, la Empresa Portuaria y el Municipio</h4>
+            <p>La DOP entrega los contratos de 2016–2017 y 2022–2023, y dice que no hay estudios de marejadas ni un acta que entregue el paseo al Municipio. La Empresa Portuaria descarta tener un comodato. La Municipalidad confirma que lo mantiene sin contrato propio. Ya están publicados y explicados.</p>
+            <p class="src">Fuente: <a href="{{ route('paseo.documentos') }}#carpeta-obras">Lo que dicen los documentos</a></p>
+          </article></li>
         </ol>
       </li>
     </ol>
@@ -742,13 +777,13 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
     <div class="card open-q">
       <h3>Lo que todavía no sabemos</h3>
       <ul>
-        <li>¿Quién tiene la concesión del terreno del paseo? Según <a href="{{ route('paseo.documentos') }}#doc-ord-4614">Bienes Nacionales</a>, es terreno de playa fiscal, que no se puede vender y cuyo uso entrega la Subsecretaría para las Fuerzas Armadas; falta saber a nombre de quién está la concesión.</li>
+        <li>¿Quién tiene la concesión del terreno del paseo? Según <a href="{{ route('paseo.documentos') }}#doc-ord-4614">Bienes Nacionales</a>, es terreno de playa fiscal, que no se puede vender y cuyo uso entrega la Subsecretaría para las Fuerzas Armadas; falta saber a nombre de quién está la concesión. La <a href="{{ route('paseo.documentos') }}#doc-gg-083">Empresa Portuaria</a> descartó tenerla.</li>
+        <li>¿Quién responde por el paseo? La <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">DOP</a> dice que no hay acta que se lo entregue al Municipio, y el <a href="{{ route('paseo.documentos') }}#doc-muni-7985">Municipio</a> lo mantiene sin convenio ni presupuesto propio. Nadie tiene ese encargo por escrito.</li>
         <li>¿Qué entidad administrará el Parque Barón? El convenio de 2019 deja la mantención a cargo del SERVIU, con un Comité de Gestión que decide, y en 2026 se licita su conservación y seguridad, pero el modelo de gestión no venía entre los documentos entregados. Proponemos que <a href="{{ route('paseo.propuesta') }}">ese mismo sistema se haga cargo del paseo</a>.</li>
-        <li>¿Cuánto costaron al final las obras de 2016–2017? Conocemos los montos adjudicados, pero no los contratos ni sus modificaciones.</li>
-        <li>¿Quién ejecutó las obras de 2023 y por qué se anunciaron $558 millones si la licitación tenía un presupuesto de $407,7 millones? ¿Qué se hizo en 2025?</li>
-        <li>¿Qué obras, plazo y monto tendrá la reparación de 2026, y con qué criterios de diseño frente al oleaje?</li>
+        <li>¿Cuándo se repara el daño de 2026? La <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">conservación de $4.001 millones</a>, con 467 m de enrocado, está en reevaluación y se licitaría en 2027. ¿Por qué la emergencia de julio incluyó la avenida Altamirano y no el paseo?</li>
+        <li>¿Con qué criterios se diseña frente al oleaje, si la DOP responde que no existen estudios de marejadas? ¿Y quién mantendrá el paseo después de la obra?</li>
       </ul>
-      <p class="src" style="margin-top:14px">Las vamos a consultar mediante solicitudes de acceso a la información pública (Ley 20.285) y publicaremos las respuestas.</p>
+      <p class="src" style="margin-top:14px">Ya resolvimos cuánto costaron las obras de 2016–2017 y 2023 y quién las hizo: está en <a href="{{ route('paseo.documentos') }}#carpeta-obras">los documentos</a>. Las preguntas que quedan las vamos a consultar mediante solicitudes de acceso a la información pública (Ley 20.285) y publicaremos las respuestas.</p>
     </div>
   </div>
 </section>
@@ -856,7 +891,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
       <article class="card idea">
         <p class="eyebrow">Gobernanza</p>
         <h3>Una sola administración</h3>
-        <p>Que la entidad que gestione el Parque Barón incluya la mantención del Paseo Wheelwright, con estándares profesionales de seguridad, iluminación y limpieza. Hoy esa tarea recae en el municipio, que no ha logrado sostenerla.</p>
+        <p>Que la entidad que gestione el Parque Barón incluya la mantención del Paseo Wheelwright, con estándares profesionales de seguridad, iluminación y limpieza. Hoy esa tarea recae en el municipio, sin ningún acuerdo escrito, y no ha logrado sostenerla.</p>
       </article>
     </div>
     <p class="caveat">Son propuestas en construcción. Antes de exigir un diseño concreto queremos conocer los estudios y los criterios de diseño del MOP para el oleaje.</p>
@@ -922,15 +957,16 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
           <li><a href="https://valparaiso.mop.gob.cl/millonaria-inversion-del-mop-en-paseo-wheelwright/" target="_blank" rel="noopener noreferrer"><span class="l-title">Inversión del MOP de más de $500 millones</span><span class="l-meta">MOP Valparaíso · fecha por confirmar</span></a></li>
           <li><a href="https://radiosomos.cl/region/valparaiso-ministerio-de-obras-publicas-inicio-mejoras-en-el-paseo-wheelwright-de-valparaiso/" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación de $558 millones</span><span class="l-meta">Radio Somos · 2023 aprox.</span></a></li>
           <li><a href="https://www.mercuriovalpo.cl/impresa/2025/01/05/full/cuerpo-principal/8" target="_blank" rel="noopener noreferrer"><span class="l-title">El MOP evalúa proyectos tras las marejadas</span><span class="l-meta">El Mercurio de Valparaíso · 5 ene 2025</span></a></li>
+          <li><a href="{{ route('paseo.documentos') }}#carpeta-obras"><span class="l-title">Contratos, liquidaciones y la reparación pendiente</span><span class="l-meta">Entregados por la DOP por Transparencia · dic 2026</span></a></li>
         </ul>
       </div>
       <div class="card">
         <h3>Licitaciones en Mercado Público</h3>
         <ul>
           <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-34-LP06" target="_blank" rel="noopener noreferrer"><span class="l-title">Habilitación del paseo y pasarela sobre la vía férrea</span><span class="l-meta">1267-34-LP06 · cerrada, sin adjudicación publicada · 2007</span></a></li>
-          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-LR16" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación del paseo, primera etapa</span><span class="l-meta">1267-22-LR16 · adjudicada · $588 millones · 2016–2017</span></a></li>
-          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-9-O117" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación del paseo, segunda etapa</span><span class="l-meta">1267-9-O117 · adjudicada · $338 millones · 2017</span></a></li>
-          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-O122" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación y accesibilidad, Caleta Portales a miradores</span><span class="l-meta">1267-22-O122 · cerrada, sin adjudicación publicada · 2022</span></a></li>
+          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-LR16" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación del paseo, primera etapa</span><span class="l-meta">1267-22-LR16 · adjudicada en $588 millones · costó $747,5 millones · 2016–2017</span></a></li>
+          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-9-O117" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación del paseo, segunda etapa</span><span class="l-meta">1267-9-O117 · adjudicada en $338 millones · costó $398,6 millones · 2017</span></a></li>
+          <li><a href="https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?idlicitacion=1267-22-O122" target="_blank" rel="noopener noreferrer"><span class="l-title">Conservación y accesibilidad, Caleta Portales a sombreaderos</span><span class="l-meta">1267-22-O122 · adjudicada a Infraestructura Caminera en $558 millones · costó $778 millones · 2022–2023</span></a></li>
         </ul>
         <p class="src" style="margin-top:12px">Al buscar "Wheelwright" aparecen otras licitaciones que no son del paseo: la Plaza Wheelwright del barrio puerto, frente a la Aduana, el bandejón de la avenida Errázuriz y el Paseo Wheelwright de Caldera, en la Región de Atacama.</p>
       </div>

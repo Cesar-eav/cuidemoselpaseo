@@ -163,7 +163,7 @@
       <li class="card dato" style="--c: var(--blue)">
         <div class="cifra">Cerrado</div>
         <p class="que">Desde julio de 2026</p>
-        <p>El Municipio lo cerró por riesgo, con rejas en un extremo y el otro abierto, sin aviso.</p>
+        <p>El Municipio lo cerró por riesgo, con rejas en un extremo y el otro abierto, sin aviso ni decreto.</p>
         <p class="src">Fuente: <a href="{{ route('paseo.index') }}#cronograma">prensa de julio de 2026, en el cronograma</a></p>
       </li>
       <li class="card dato" style="--c: var(--teal)">
@@ -175,8 +175,8 @@
       <li class="card dato" style="--c: var(--ink-2)">
         <div class="cifra">¿Quién?</div>
         <p class="que">Nadie responde por todo</p>
-        <p>La DOP dice que el Paseo está bajo <x-paseo.termino id="tuicion">tuición</x-paseo.termino> municipal; SENAPRED, que los catastros de daños son del Municipio y del MOP.</p>
-        <p class="src">Fuentes: El Mercurio de Valparaíso, 5 ene 2025 · <a href="{{ route('paseo.documentos') }}#doc-oficio-236">Oficio N° 236, pág. 1</a></p>
+        <p>La DOP habló de <x-paseo.termino id="tuicion">tuición</x-paseo.termino> municipal, pero responde que no existe acta ni convenio que le entregue el Paseo al Municipio. El Municipio lo mantiene sin convenio ni presupuesto propio.</p>
+        <p class="src">Fuentes: <a href="{{ route('paseo.documentos') }}#doc-ord-dop-1061">Ord. N° 1061 de la DOP, pág. 5</a> · <a href="{{ route('paseo.documentos') }}#doc-muni-7985">respuesta de la Municipalidad, dic 2026</a></p>
       </li>
     </ul>
   </div>
@@ -232,7 +232,7 @@
         <span class="ic" aria-hidden="true">!</span>
         <div>
           <h3>Y el Paseo Wheelwright, afuera de todo esto</h3>
-          <p>Está fuera del <x-paseo.termino id="poligono">polígono</x-paseo.termino>. Lo construyó el <x-paseo.termino id="mop">MOP</x-paseo.termino>, depende del Municipio y no tiene un contrato de mantención permanente conocido.</p>
+          <p>Está fuera del <x-paseo.termino id="poligono">polígono</x-paseo.termino> y fuera del <x-paseo.termino id="recinto-portuario">recinto portuario</x-paseo.termino>. Lo construyó y lo repara el <x-paseo.termino id="mop">MOP</x-paseo.termino>, lo barre el Municipio, y no tiene un contrato de mantención ni un acuerdo escrito que diga quién responde por él.</p>
         </div>
       </div>
     </div>
@@ -292,7 +292,7 @@
         <tr><th scope="col">Pregunta</th><th scope="col" class="hoy">Hoy</th><th scope="col" class="prop">Con la propuesta</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">¿Quién responde por el Paseo?</th><td class="hoy" data-l="Hoy">El Municipio, bajo tuición, sin recursos asegurados.</td><td class="prop" data-l="Con la propuesta">La institución del Parque Barón: un responsable con nombre y metas.</td></tr>
+        <tr><th scope="row">¿Quién responde por el Paseo?</th><td class="hoy" data-l="Hoy">Nadie por escrito: el Municipio lo mantiene sin convenio ni recursos asegurados.</td><td class="prop" data-l="Con la propuesta">La institución del Parque Barón: un responsable con nombre y metas.</td></tr>
         <tr><th scope="row">¿Quién paga la mantención?</th><td class="hoy" data-l="Hoy">El presupuesto municipal, cuando alcanza.</td><td class="prop" data-l="Con la propuesta">El contrato de <x-paseo.termino id="ficha-conservacion">conservación</x-paseo.termino> y seguridad del parque, ampliado al Paseo.</td></tr>
         <tr><th scope="row">¿Quién decide?</th><td class="hoy" data-l="Hoy">Nadie en particular: el MOP y el Municipio, cada uno por su lado.</td><td class="prop" data-l="Con la propuesta">El Comité de Gestión, con actas públicas.</td></tr>
         <tr><th scope="row">¿Y cuando llega una marejada?</th><td class="hoy" data-l="Hoy">Se cierra con rejas y se espera una obra mayor.</td><td class="prop" data-l="Con la propuesta">Alerta, cierre a tiempo, retiro de lo móvil, reparación inmediata y reapertura.</td></tr>
@@ -358,8 +358,8 @@
       <details>
         <summary>¿No le saldría más caro al parque?</summary>
         <div>
-          <p>Mantener cuesta menos que reconstruir. Entre 2016 y 2017 se adjudicaron $926 millones en reparaciones del Paseo, y en 2023 se anunció una conservación de $558 millones.</p>
-          <p>Sumar 1,7 km a un contrato de conservación que ya se va a licitar cuesta menos que esperar al próximo daño grave. Ver los montos en el <a href="{{ route('paseo.index') }}#cronograma">cronograma</a>.</p>
+          <p>Mantener cuesta menos que reconstruir. Las reparaciones de 2017 costaron $1.146 millones y la conservación de 2022–2023, $778 millones. Ahora la DOP calcula $4.001 millones para reparar el daño de 2026. Sin mantención entre una obra y otra, cada arreglo sale más caro.</p>
+          <p>Sumar 1,7 km a un contrato de conservación que ya se va a licitar cuesta menos que esperar al próximo daño grave. Ver los montos en <a href="{{ route('paseo.documentos') }}#carpeta-obras">los contratos de la DOP</a> y en el <a href="{{ route('paseo.index') }}#cronograma">cronograma</a>.</p>
         </div>
       </details>
       <details>
@@ -386,7 +386,7 @@
         <summary>¿Quién es el dueño del Paseo?</summary>
         <div>
           <p>Ahora sabemos más. Según <a href="{{ route('paseo.documentos') }}#doc-ord-4614">Bienes Nacionales</a>, el Paseo está en la franja de <x-paseo.termino id="terreno-playa">terreno de playa</x-paseo.termino> del <x-paseo.termino id="fisco">Fisco</x-paseo.termino>, que no se puede vender y que solo administra la <x-paseo.termino id="subsecretaria-ffaa">Subsecretaría para las Fuerzas Armadas</x-paseo.termino>, mediante <x-paseo.termino id="concesion-maritima">concesiones marítimas</x-paseo.termino>.</p>
-          <p>Lo que falta saber es a nombre de quién está la concesión de la franja del Paseo, desde cuándo y por cuánto tiempo. En 2004 la EPV acordó pedir el sector en <x-paseo.termino id="comodato">comodato</x-paseo.termino> por 90 años, y en 2025 la DOP dijo que está bajo tuición municipal. Esa respuesta define por dónde se suma el Paseo al parque. Lo que sabemos hasta ahora, tramo por tramo, está en el <a href="{{ route('paseo.mapa') }}">mapa del borde</a>.</p>
+          <p>Lo que falta saber es a nombre de quién está la concesión de la franja del Paseo, desde cuándo y por cuánto tiempo. En 2004 la EPV acordó pedir el sector en <x-paseo.termino id="comodato">comodato</x-paseo.termino> por 90 años, pero en 2026 <a href="{{ route('paseo.documentos') }}#doc-gg-083">nos respondió</a> que no tiene comodato ni permisos y que el Paseo está fuera del recinto portuario. En 2025 la DOP dijo que está bajo tuición municipal, pero tampoco hay un acta que lo entregue. Esa respuesta define por dónde se suma el Paseo al parque. Lo que sabemos hasta ahora, tramo por tramo, está en el <a href="{{ route('paseo.mapa') }}">mapa del borde</a>.</p>
         </div>
       </details>
     </div>
@@ -394,12 +394,12 @@
     <div class="card dudas" style="margin-top: 26px">
       <h3>Lo que todavía no sabemos</h3>
       <ul>
-        <li>¿A nombre de quién está la concesión marítima que Bienes Nacionales marca sobre la franja del Paseo, desde cuándo y hasta cuándo? ¿Bajo qué figura lo tiene a cargo el Municipio?</li>
+        <li>¿A nombre de quién está la concesión marítima que Bienes Nacionales marca sobre la franja del Paseo, desde cuándo y hasta cuándo? ¿Bajo qué figura lo tiene a cargo el Municipio, si no hay acta ni convenio?</li>
         <li>¿El Comité de Gestión ha tratado la mantención del Paseo? En las actas que recibimos solo aparece como «conexión».</li>
         <li>¿Qué dice el convenio nuevo que se prepara desde 2024? ¿Existe una versión del 29 de abril de 2020, como menciona el acta de entrega?</li>
         <li>¿Quién administrará el parque y con qué presupuesto? Entre los documentos que nos entregó la SEREMI no hay un <x-paseo.termino id="modelo-gestion">modelo de gestión</x-paseo.termino>.</li>
         <li>¿Qué incluye la licitación de conservación y seguridad 2026–2028, y por cuánto?</li>
-        <li>¿Qué catastro técnico hizo el MOP del daño de julio de 2026, y cuándo se repara?</li>
+        <li>¿Cuándo se repara el daño de julio de 2026? La DOP lo estimó en $55 millones, pero su arreglo quedó dentro de una <a href="{{ route('paseo.documentos') }}#doc-ficha-idi-2026">conservación de $4.001 millones</a> que sigue en reevaluación. ¿Por qué no se incluyó el Paseo en la emergencia que sí cubrió la avenida Altamirano?</li>
       </ul>
       <p class="src" style="margin-top:12px">Las seguiremos preguntando por la <x-paseo.termino id="ley-transparencia">Ley de Transparencia</x-paseo.termino> y publicaremos las respuestas.</p>
     </div>

@@ -56,8 +56,9 @@ return [
         'idea' => 'En la Rotonda del parque, el Municipio aceptaría solo aseo y seguridad, **sin inversión ni presupuesto propio**.',
         'citas' => [
             ['doc' => 'acta-2026', 'pagina' => 3, 'texto' => 'Se deja establecido que la administración de la rotonda por parte del Municipio no implicaría inversión y presupuesto de su parte. Solo sería Gestión (incluye Aseo y Seguridad Ciudadana).'],
+            ['doc' => 'muni-7985', 'pagina' => 1, 'texto' => 'Como se aprecia, la mantención, el aseo y la reparación del paseo se ejecutan por administración directa, con personal y recursos municipales que atienden el conjunto del territorio comunal…'],
         ],
-        'por_que' => 'Es comprensible: el Municipio tiene toda una ciudad que cuidar con recursos limitados. Pero una obra frente al mar, golpeada por marejadas, necesita más que aseo. Hoy el Paseo depende del Municipio y la mantención no ha alcanzado: en 2025 se intervinieron 580 de los 1.300 metros en mal estado.',
+        'por_que' => 'Es comprensible: el Municipio tiene toda una ciudad que cuidar con recursos limitados. Pero una obra frente al mar, golpeada por marejadas, necesita más que aseo. Hoy el Paseo depende del Municipio, sin convenio ni contrato propio, y la mantención no ha alcanzado: en 2025 se intervinieron 580 de los 1.300 metros en mal estado, y en noviembre de 2026 más de la mitad de las luminarias revisadas no encendía.',
         'principio' => 'mantencion',
     ],
     [

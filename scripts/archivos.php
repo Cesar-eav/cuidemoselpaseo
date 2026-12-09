@@ -12,7 +12,14 @@ use Paseo\Galeria;
 use Paseo\Sitio;
 
 /** Archivos que NUNCA se publican: traen datos personales (ver README, «Transparencia»). */
-const ARCHIVOS_PROHIBIDOS = ['/Solicitud_/i', '/(^|\/)ORD_4614\.pdf$/i'];
+// Originales con el correo del solicitante: solo se publican sus copias '-publico' (correo tapado).
+const ARCHIVOS_PROHIBIDOS = [
+    '/Solicitud_/i',
+    '/(^|\/)ORD_4614\.pdf$/i',
+    '/(^|\/)83(-1)?\.pdf$/i',
+    '/Ord\. DOP N° 1061/iu',
+    '/Carta SEP N°411/iu',
+];
 
 function archivosEnlazados(): array
 {
