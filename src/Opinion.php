@@ -54,16 +54,24 @@ class Opinion
         return rtrim(preg_replace('/\s+\S*$/u', '', mb_substr($texto, 0, self::ADELANTO)), ' ,.;:') . '…';
     }
 
-    /** «12 de diciembre de 2026» */
+    /** «12 de diciembre de 2026»: fecha de publicación de una columna o de su nota. */
     public static function fecha(array $columna): string
     {
-        return Carbon::parse($columna['publicada'])->locale('es')->isoFormat('D [de] MMMM [de] YYYY');
+        return Carbon::parse($columna['publicada'] ?? $columna['fecha'])->locale('es')->isoFormat('D [de] MMMM [de] YYYY');
     }
 
     /** Foto de la columna: una pieza de la galería, con su descripción y su tamaño. */
     public static function foto(array $columna): ?array
     {
         return Galeria::preparar()['todas']->firstWhere('nombre', $columna['foto']);
+    }
+
+    /** Imagen para compartir: la propia de la columna o, si no tiene, su foto en tamaño chico (la grande pesa demasiado). */
+    public static function imagen(array $columna): string
+    {
+        $propia = "archivos/opinion/{$columna['id']}.jpg";
+
+        return is_file(Sitio::publico($propia)) ? asset($propia) : self::foto($columna)['src'];
     }
 
     /** @return list<string> */

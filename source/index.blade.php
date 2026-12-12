@@ -184,6 +184,14 @@
   margin-top: 14px;
 }
 .lead { font-size: clamp(1.1rem, 2.4vw, 1.32rem); max-width: 56ch; margin-top: 20px; color: var(--ink); }
+/* Instagram: pastilla translúcida, para que no compita con el título */
+.hero-ig {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 9px 16px; border-radius: 999px;
+  color: #fff; font-weight: 600; text-decoration: none;
+  background: rgba(20, 9, 13, .38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45);
+}
+.hero-ig:hover { background: rgba(2, 101, 203, .8); }
+.hero-ig svg { flex: none; }
 
 section { padding-block: clamp(34px, 6vw, 68px); }
 section h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; font-stretch: 105%; line-height: 1.05; margin-top: 8px; }
@@ -437,6 +445,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
     <p class="eyebrow"> <b>Movimiento ciudadano</b> · Valparaíso</p>
     <h1>Cuidemos el Paseo Wheelwright</h1>
     <p class="lead">Un paseo de cerca de 1,7 kilómetros frente al mar, entre el Muelle Barón y Caleta Portales. Queremos que esté abierto, seguro y bien mantenido todo el año.</p>
+    <a class="hero-ig" href="https://www.instagram.com/cuidemospaseowheelwright/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @cuidemospaseowheelwright"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@cuidemospaseowheelwright</a>
   </div>
 </header>
 

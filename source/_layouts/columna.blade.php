@@ -24,7 +24,8 @@
     <meta property="og:description" content="Columna de {{ $c['autor'] }}. {{ O::adelanto($c) }}">
     <meta property="og:url" content="{{ $url }}">
     <meta property="og:site_name" content="Cuidemos el Paseo Wheelwright">
-    <meta property="og:image" content="{{ $foto['src2'] }}">
+    <meta property="og:image" content="{{ O::imagen($c) }}">
+    <meta property="og:image:alt" content="{{ $foto['d'] ?? $foto['t'] }}">
     <meta property="article:published_time" content="{{ $c['publicada'] }}">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -45,6 +46,9 @@
 .texto { font-size: clamp(1.12rem, 2.1vw, 1.22rem); line-height: 1.68; }
 .texto p + p { margin-top: 1.15em; }
 .texto p:first-child { font-size: 1.14em; line-height: 1.5; }
+.nota { margin-top: 36px; padding: 16px 20px; border-left: 4px solid var(--blue); border-radius: 0 12px 12px 0; background: var(--card-solid); }
+.nota h2 { font-size: 1.08rem; font-weight: 800; }
+.nota p { margin-top: 6px; }
 .pie { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--line); }
 .otras h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 </style>
@@ -73,6 +77,15 @@
       <p>{{ G::marcar($p) }}</p>
 @endforeach
     </div>
+@isset ($c['nota'])
+    <aside class="angosta" aria-labelledby="nota-t">
+      <div class="nota">
+        <h2 id="nota-t">Nota de la redacción · {{ O::fecha($c['nota']) }}</h2>
+        <p>{{ G::marcar($c['nota']['texto']) }}</p>
+        <p class="src">Fuentes: @foreach ($c['nota']['fuentes'] as $f)<a href="{{ route('paseo.documentos') }}#doc-{{ $f['doc'] }}">{{ $f['texto'] }}</a>{{ $loop->last ? '' : ' · ' }}@endforeach</p>
+      </div>
+    </aside>
+@endisset
     <div class="pie angosta">
       <p class="src">Esta columna expresa la opinión de quien la firma.</p>
       <div class="acciones">

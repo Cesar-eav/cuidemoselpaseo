@@ -9,6 +9,9 @@
  * - 'escrita'   opcional: cuándo se escribió, si el texto habla de «esta semana» o de plazos que ya cambiaron.
  * - 'autor' y 'sobre_autor' (opcional: organización o una línea de presentación).
  * - 'foto'      nombre de una pieza de datos/galeria.php, sin carpeta ni extensión: de ahí salen la imagen y su descripción.
+ * - 'nota'      opcional: nota de la redacción al pie, con lo que cambió desde que se escribió: 'fecha' (AAAA-MM-DD),
+ *               'texto' y 'fuentes' (documentos de datos/documentos.php: 'texto' del enlace y 'doc').
+ * - Al compartir se usa source/archivos/opinion/{id}.jpg (1200×630, menos de 300 KB); si no existe, la foto.
  * - 'texto'     párrafos separados por una línea en blanco; **texto** pone negrita. Va tal como lo firmó el autor:
  *               se corrigen erratas, no el contenido.
  */
@@ -22,6 +25,14 @@ return [
         'publicada' => '2026-12-12',
         'escrita' => 'fines de octubre de 2026',
         'foto' => '20260822_103432',
+        'nota' => [
+            'fecha' => '2026-12-12',
+            'texto' => 'Esta columna se escribió a fines de octubre de 2026 y sus cifras son las de ese momento. Hoy la reparación del Paseo figura en **$4.001 millones**, con 467 metros de enrocado. El 20 de noviembre, el Ministerio de Desarrollo Social la dejó en reevaluación, y la Dirección de Obras Portuarias espera licitarla en el **primer semestre de 2027**.',
+            'fuentes' => [
+                ['texto' => 'ficha IDI 40068325-0', 'doc' => 'ficha-idi-2026'],
+                ['texto' => 'Ord. N° 1061 de la DOP', 'doc' => 'ord-dop-1061'],
+            ],
+        ],
         'texto' => <<<'TEXTO'
         A once años de las marejadas del 2015, el Paseo Wheelwright está cerrado, socavado y en abandono absoluto. Y sin embargo, nunca habíamos tenido una oportunidad tan clara para re-pensar este espacio.
 
