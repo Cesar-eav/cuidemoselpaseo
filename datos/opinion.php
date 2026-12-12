@@ -21,7 +21,7 @@ return [
         'id' => 'paseo-wheelwright-en-ruinas',
         'titulo' => 'Paseo Wheelwright en ruinas: la oportunidad de devolverle el mar a Valparaíso',
         'autor' => 'Francisco Vergara Vallejos',
-        'sobre_autor' => 'Andes Chile ONG',
+        'sobre_autor' => 'Cuidemos el Paseo Wheelwright - Andes Chile ONG',
         'publicada' => '2026-12-12',
         'escrita' => 'fines de octubre de 2026',
         'foto' => '20260822_103432',
