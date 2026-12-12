@@ -12,6 +12,7 @@
         'documentos' => ['Documentos', route('paseo.documentos')],
         'propuesta' => ['Propuesta', route('paseo.propuesta')],
         'mapa' => ['Mapa', route('paseo.mapa')],
+        'opinion' => ['Opinión', route('paseo.opinion')],
     ];
     $secciones = $secciones ?? [];
 @endphp
@@ -41,7 +42,7 @@
 .sitenav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--yellow); border-radius: 6px 6px 0 0; }
 .tb-btn {
   /* Ancho fijo: si cambiara con el nombre de la sección, los enlaces de la izquierda saltarían al hacer scroll */
-  flex: none; display: inline-flex; align-items: center; gap: 8px; width: 280px;
+  flex: none; display: inline-flex; align-items: center; gap: 8px; width: 232px;
   padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer;
   background: var(--card-solid); color: var(--ink); font: 600 .93rem var(--f-body);
 }
@@ -65,6 +66,8 @@
 .tb-panel .grupo-paginas { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 /* El nombre se oculta solo donde no cabe junto a los enlaces (escritorio angosto) o en teléfonos muy chicos */
 @media (max-width: 1120px) and (min-width: 901px), (max-width: 420px) { .brand .full { display: none; } }
+/* Sin secciones, en escritorio el panel quedaría vacío: el botón solo hace falta en el teléfono, como menú */
+@media (min-width: 901px) { .tb-btn.sin-sec { display: none; } }
 @media (max-width: 900px) {
   .sitenav { display: none; }
   .tb-btn { flex: 0 1 auto; min-width: 0; margin-left: auto; width: auto; }
@@ -90,7 +93,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
     </button>
 
-    <button type="button" class="tb-btn" id="tb-btn" aria-expanded="false" aria-controls="tb-panel">
+    <button type="button" class="tb-btn{{ $secciones ? '' : ' sin-sec' }}" id="tb-btn" aria-expanded="false" aria-controls="tb-panel">
       <svg class="ham" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       <span class="pre">En esta página</span>
       <span class="actual" data-tb-actual>{{ $secciones ? 'Secciones' : 'Menú' }}</span>

@@ -13,7 +13,8 @@ if (! function_exists('route')) {
     {
         return match ($nombre) {
             'paseo.index' => url('/'),
-            'paseo.manifiesto', 'paseo.documentos', 'paseo.propuesta', 'paseo.mapa', 'paseo.galeria' => url(substr($nombre, 6)),
+            'paseo.manifiesto', 'paseo.documentos', 'paseo.propuesta', 'paseo.mapa', 'paseo.galeria', 'paseo.opinion' => url(substr($nombre, 6)),
+            'paseo.columna' => url('opinion/' . $parametro),
             // El formulario de contacto lo atiende la Netlify Function netlify/functions/contacto.mjs
             'paseo.contacto' => '/api/contacto',
             'revista.show' => rtrim(Sitio::config('elPioneroUrl'), '/') . '/revista/' . $parametro,

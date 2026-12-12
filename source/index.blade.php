@@ -279,6 +279,10 @@ section h2 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); font-weight: 800; font-str
 .puerta .btn { align-self: flex-start; margin-top: auto; }
 @media (max-width: 820px) { .puertas { grid-template-columns: minmax(0, 1fr); } }
 
+/* Opinión: la columna más nueva (tarjeta en _partials/columna-tarjeta) */
+#opinion { padding-top: 0; }
+#opinion .btn { margin-top: 22px; }
+
 /* Cronograma */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 30px; }
 .chip {
@@ -413,7 +417,7 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
 </head>
 
 <body>
-@include('_partials.topbar', ['actual' => 'index', 'secciones' => [['estado', 'Estado hoy'], ['manifiesto', 'Manifiesto'], ['documentos', 'Documentos y propuesta'], ['cronograma', 'Cronograma'], ['galeria', 'Galería'], ['ideas', 'Ideas'], ['mar', 'Mar'], ['enlaces', 'Enlaces'], ['nosotros', 'Quiénes somos'], ['contacto', 'Contacto']]])
+@include('_partials.topbar', ['actual' => 'index', 'secciones' => [['estado', 'Estado hoy'], ['manifiesto', 'Manifiesto'], ['documentos', 'Documentos y propuesta'], ['opinion', 'Opinión'], ['cronograma', 'Cronograma'], ['galeria', 'Galería'], ['ideas', 'Ideas'], ['mar', 'Mar'], ['enlaces', 'Enlaces'], ['nosotros', 'Quiénes somos'], ['contacto', 'Contacto']]])
 
 <header class="hero" id="top">
   <div class="slides" role="img" aria-label="Fotos del Paseo Wheelwright y el borde costero de Valparaíso">
@@ -550,6 +554,17 @@ blockquote cite { display: block; margin-top: 6px; font-family: var(--f-body); f
   </div>
 </section>
 
+@if ($columna = \Paseo\Opinion::todas()[0] ?? null)
+<section id="opinion">
+  <div class="wrap">
+    <p class="eyebrow">Opinión</p>
+    <h2>La última columna</h2>
+    @include('_partials.columna-tarjeta', ['c' => $columna, 'nivel' => 'h3'])
+    <a class="btn" href="{{ route('paseo.opinion') }}">Ver la sección de opinión →</a>
+  </div>
+</section>
+
+@endif
 <section id="cronograma">
   <div class="wrap">
     <p class="eyebrow">Cronograma</p>

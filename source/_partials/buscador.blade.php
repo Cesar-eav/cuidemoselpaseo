@@ -13,7 +13,7 @@
 .bus-btn:hover { border-color: var(--ink-2); }
 .bus-btn svg { flex: none; width: 18px; height: 18px; }
 /* Con la lupa, la barra no cabe entre 901 y 1000 px: el desplegable de secciones se angosta un poco */
-@media (min-width: 901px) and (max-width: 1000px) { .tb-btn { width: 236px; } }
+@media (min-width: 901px) and (max-width: 1000px) { .tb-btn { width: 184px; } .tb-btn .pre { display: none; } }
 @media (max-width: 900px) {
   .bus-btn { margin-left: auto; }
   .bus-btn + .tb-btn { margin-left: 0; }
@@ -129,7 +129,7 @@ dialog.bus::backdrop { background: rgba(4, 20, 38, .55); }
   var ayuda = document.getElementById('bus-ayuda');
   var INDICE = @json(asset('buscar.json'));
   var TIPOS = @json(\Paseo\Buscador::TIPOS);
-  var PLURAL = { institucion: 'Instituciones', concepto: 'Conceptos', documento: 'Documentos', fecha: 'Fechas', lugar: 'Lugares', idea: 'Ideas', foto: 'Fotos' };
+  var PLURAL = { institucion: 'Instituciones', concepto: 'Conceptos', documento: 'Documentos', fecha: 'Fechas', lugar: 'Lugares', idea: 'Ideas', opinion: 'Columnas', foto: 'Fotos' };
   var ORDEN = Object.keys(TIPOS);
   var PASO = 40;
   var indice = null, carga = null, todos = [], filtro = 'todo', mostrados = 0, sel = -1, palabras = [];

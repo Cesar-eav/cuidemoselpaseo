@@ -11,4 +11,12 @@ return [
     'elPioneroUrl' => 'https://elpionerodevalpo.cl',
     // Jigsaw genera /documentos/index.html, servido por Netlify como /documentos
     'pretty' => true,
+    // Una página por columna de datos/opinion.php: /opinion/{id}
+    'collections' => [
+        'opinion' => [
+            'extends' => '_layouts.columna',
+            'path' => 'opinion/{filename}',
+            'items' => fn () => \Paseo\Opinion::paginas(),
+        ],
+    ],
 ];

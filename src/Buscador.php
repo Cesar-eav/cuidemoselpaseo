@@ -20,6 +20,7 @@ class Buscador
         'fecha' => 'Fecha',
         'lugar' => 'Lugar',
         'idea' => 'Idea',
+        'opinion' => 'Opinión',
         'foto' => 'Foto',
     ];
 
@@ -36,6 +37,7 @@ class Buscador
             self::fechas(),
             self::lugares(),
             self::ideas(),
+            self::columnas(),
             self::fotos(),
         ));
     }
@@ -135,6 +137,18 @@ class Buscador
         ), datos('propuesta.php'));
 
         return array_merge($principios, $razones);
+    }
+
+    private static function columnas(): array
+    {
+        return array_map(fn ($c) => self::entrada(
+            'opinion',
+            $c['titulo'],
+            'Columna · ' . $c['autor'] . ' · ' . Opinion::fecha($c),
+            $c['parrafos'],
+            route('paseo.columna', $c['id']) . '#columna',
+            [$c['sobre_autor'] ?? null],
+        ), Opinion::todas());
     }
 
     /** Salas de la galería y cada foto o video. */

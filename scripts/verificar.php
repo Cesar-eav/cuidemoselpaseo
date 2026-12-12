@@ -15,6 +15,7 @@ use Paseo\Buscador;
 use Paseo\Cronograma;
 use Paseo\Documentos;
 use Paseo\Glosario;
+use Paseo\Opinion;
 use Paseo\Sitio;
 
 $build = rtrim($argv[1] ?? 'build_local', '/');
@@ -108,6 +109,18 @@ foreach ($eventos as $e) {
     }
 }
 
+// Columnas de opinión: ids únicos, fecha válida y foto de la galería
+$columnas = Opinion::todas();
+$ids = array_column($columnas, 'id');
+$revisar(count($ids) === count(array_unique($ids)), 'Hay ids repetidos en datos/opinion.php');
+$fotos = \Paseo\Galeria::nombres();
+foreach ($columnas as $c) {
+    $revisar((bool) preg_match('/^[a-z0-9-]+$/', $c['id']), "Opinión: id inválido «{$c['id']}»");
+    $revisar(! empty($c['titulo']) && ! empty($c['autor']) && $c['parrafos'][0] !== '', "Opinión: a «{$c['id']}» le falta título, autor o texto");
+    $revisar((bool) preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', $c['publicada'], $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1]), "Opinión: fecha inválida en «{$c['id']}»");
+    $revisar(isset($fotos[$c['foto']]), "Opinión: la foto de «{$c['id']}» no está en datos/galeria.php");
+}
+
 // Archivos enlazados por los datos: existen y ninguno trae datos personales
 foreach (archivosEnlazados() as $ruta) {
     $revisar(! esProhibido($ruta), "Archivo con datos personales enlazado en los datos: {$ruta}");
@@ -120,7 +133,8 @@ $revisar(in_array('epv/SEP_411-publico.pdf', array_column(Documentos::porId('gg-
 
 // ── Sitio compilado ──────────────────────────────────────────────────────────────────────────────
 
-$paginas = ['index', 'manifiesto', 'documentos', 'propuesta', 'mapa', 'galeria', '404'];
+$paginas = ['index', 'manifiesto', 'documentos', 'propuesta', 'mapa', 'galeria', 'opinion', '404'];
+array_push($paginas, ...array_map(fn ($c) => 'opinion/' . $c['id'], $columnas));
 $html = [];
 foreach ($paginas as $p) {
     $archivo = match ($p) {
@@ -155,6 +169,9 @@ foreach (require Sitio::datos('manifiesto.php') as $p) {
 }
 foreach (require Sitio::datos('propuesta.php') as $p) {
     $revisar(str_contains($html['propuesta'], 'id="r-' . $p['id'] . '"'), "Propuesta: falta la razón {$p['id']}");
+}
+foreach ($columnas as $c) {
+    $revisar(str_contains($html['opinion'], '/opinion/' . $c['id'] . '"'), "Opinión: la lista no enlaza la columna {$c['id']}");
 }
 foreach (Cronograma::todos() as $e) {
     $revisar(str_contains($html['index'], 'id="ev-' . $e['id'] . '"'), "Portada: falta el evento {$e['id']} del cronograma");

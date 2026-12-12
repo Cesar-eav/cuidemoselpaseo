@@ -14,6 +14,8 @@ Antes vivía en El Pionero, en `/cuidemoselpaseo`. Las vistas y los datos se tra
 | `/propuesta` | `source/propuesta.blade.php` | `datos/propuesta.php` |
 | `/mapa` | `source/mapa.blade.php` | `datos/mapa.php`, `datos/mapa.geojson` |
 | `/galeria` | `source/galeria.blade.php` | `datos/galeria.php` |
+| `/opinion` | `source/opinion.blade.php` | `datos/opinion.php` |
+| `/opinion/{id}` | `source/_layouts/columna.blade.php` | `datos/opinion.php` (una página por columna) |
 | (404) | `source/404.blade.php` | — |
 | `/buscar.json` | `source/buscar.blade.json` | índice del buscador, armado por `src/Buscador.php` con todos los anteriores |
 
@@ -37,7 +39,7 @@ vendor/bin/jigsaw serve              # http://localhost:8000
 node --test "tests/*.test.mjs"       # tests del formulario
 ```
 
-Al terminar, `verificar.php` debe decir `✓ Sitio verificado: 7 páginas, … archivos enlazados, sin enlaces rotos.` y los tests deben decir `# pass 7` y `# fail 0`.
+Al terminar, `verificar.php` debe decir `✓ Sitio verificado: 9 páginas, … archivos enlazados, sin enlaces rotos.` y los tests deben decir `# pass 7` y `# fail 0`.
 
 En local el formulario no envía nada (`/api/contacto` existe solo en Netlify). Para probarlo completo, usa `netlify dev` con `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en un `.env`. Ese archivo no va en git.
 
@@ -47,7 +49,8 @@ En local el formulario no envía nada (`/api/contacto` existe solo en Netlify). 
 - **Términos nuevos**: se agregan a `datos/glosario.php`. Si una página usa un término que no existe, el build local falla y te dice cuál es.
 - **Documentos nuevos**: copia el PDF a `source/archivos/documentos/` (o pásalo con el script de abajo) y agrega su ficha a `datos/documentos.php`. Si un archivo no está, la ficha sale sin enlace y `verificar.php` lo reporta.
 - **Cronograma de la portada**: un evento por entrada en `datos/cronograma.php`, con sus fuentes.
-- **Buscador**: la lupa de la barra (o las teclas `/` y Ctrl+K) busca en el glosario, los documentos y sus hitos, el cronograma, las zonas del mapa, el manifiesto, la propuesta y la galería. Lo que se agrega a esos datos aparece solo. Para sumar otro tipo de contenido, se agrega en `src/Buscador.php`; cada resultado enlaza a un ancla que `verificar.php` revisa.
+- **Columnas de opinión**: una entrada por columna en `datos/opinion.php`, con su foto (una pieza de la galería). La página, la lista de `/opinion`, la tarjeta de la portada y el buscador se arman solos. Cada columna nueva suma una página a la cuenta de `verificar.php`.
+- **Buscador**: la lupa de la barra (o las teclas `/` y Ctrl+K) busca en el glosario, los documentos y sus hitos, el cronograma, las zonas del mapa, el manifiesto, la propuesta, las columnas de opinión y la galería. Lo que se agrega a esos datos aparece solo. Para sumar otro tipo de contenido, se agrega en `src/Buscador.php`; cada resultado enlaza a un ancla que `verificar.php` revisa.
 - **Fotos nuevas**: ve las instrucciones al comienzo de `datos/galeria.php`. Cada foto necesita `<nombre>-800.webp` y `<nombre>-1800.webp` en `source/archivos/galeria/`.
 
 ### Copiar archivos desde El Pionero
@@ -85,7 +88,7 @@ Cada `git push` a `main` publica una versión nueva. Si `verificar.php` encuentr
 config.php / config.production.php   configuración de Jigsaw (dirección del sitio, Clarity, enlace a El Pionero)
 datos/                               contenido editable
 source/                              páginas Blade, parciales, componente y archivos públicos (archivos/, logo)
-src/                                 clases PHP: Glosario, Documentos, Galeria, Cronograma, Buscador, Sitio y helpers route()/asset()
+src/                                 clases PHP: Glosario, Documentos, Galeria, Cronograma, Opinion, Buscador, Sitio y helpers route()/asset()
 scripts/                             copiar-archivos.php, verificar.php
 netlify/functions/contacto.mjs       formulario → Telegram
 tests/                               tests de la función (node --test)
